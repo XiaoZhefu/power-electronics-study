@@ -13,6 +13,12 @@
 \NewDocumentCommand{\DefineTable}{m +m}{\DefineContentBlock{table}{#1}{#2}}
 \NewDocumentCommand{\InsertTable}{m}{\InsertContentBlock{table}{#1}}
 
+\newcommand{\symboltableheadrule}{%
+  \noalign{\nobreak\vskip-\aboverulesep\vskip-\cmidrulewidth}%
+  \cmidrule(lr){1-4}%
+  \noalign{\nobreak\vskip-\belowrulesep}%
+}
+
 \DeclareTable{tab0101}
 \DeclareTable{tab0102}
 
