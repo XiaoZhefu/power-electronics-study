@@ -1,0 +1,202 @@
+% chktex-file 1
+% chktex-file 2
+% chktex-file 3
+% chktex-file 8
+% chktex-file 11
+% chktex-file 12
+% chktex-file 24
+% chktex-file 26
+% chktex-file 36
+% chktex-file 44
+
+\chapter{断续导通模式稳态分析}
+
+上一章中我们学习了功率半导体器件的特性，并分析了连续导通模式下 Buck 变换器的主要损耗。本章将在理想器件条件下，研究断续导通模式（DCM）下变换器的稳态特性。
+
+\section{断续导通模式的来源}
+
+\exampletitle[exa0401]{Buck 变换器的断续导通模式}
+
+以 Buck 为例，连续导通模式下有
+\InsertEquation{equ0401}
+若 $V_{\mathrm{in}}$ 和 $D$ 不变，$I_{\mathrm{L}}$ 只取决于 $R$（负载）；$\Delta i_{\mathrm{L,pk}}$ 取决于 $D$、$T_{\mathrm{s}}$ 与 $L$ 三者，与 $R$ 无关。当 $R$ 变大，$I_{\mathrm{L}}$ 减小，纹波有时会很大，甚至超过 $I_{\mathrm{L}}$。此时电感电流小纹波近似条件不再适用。
+
+\InsertFigure{pic0401}
+
+恒压下，$P=V^2/R$，故 $R$ 越小，$P$ 越大，为重载；反之为轻载。恒流下，$P=I^2R$，故 $R$ 越大，$P$ 越大，为重载；反之为轻载。
+
+其他条件不变，负载减轻时，电感电流由连续导通逐渐到达临界状态，随后进入断续导通模式，如图 \ref{pic0402} 所示。
+
+边界处 $I_{\mathrm{L}}=\Delta i_{\mathrm{L,pk}}$，即
+\InsertEquation{equ0403}
+当
+\InsertEquation{equ0404}
+时，令
+\InsertEquation{equ0405}
+有 $K<K_{\mathrm{crit}}(D)$ 时为 DCM。对应的临界负载电阻为
+\InsertEquation{equ0406}
+因此，$K>K_{\mathrm{crit}}(D)$ 或 $R<R_{\mathrm{crit}}(D)$ 时为 CCM；$K<K_{\mathrm{crit}}(D)$ 或 $R>R_{\mathrm{crit}}(D)$ 时为 DCM。
+
+\InsertTable{tab0401}
+
+\InsertFigure{pic0402}
+
+\InsertFigure{pic0403}
+
+\newpage{}
+
+\section{变换比的再分析}
+
+储能元件稳态时，仍有
+\InsertEquation{equ0407}
+小纹波近似中，仍有 $\Delta v_{\mathrm{out,pp}}\ll V_{\mathrm{out}}$，故仍满足 $v_{\mathrm{out}}(t)\approx V_{\mathrm{out}}$。但 $\Delta i_{\mathrm{L,pk}}>I_{\mathrm{L}}$，故 $i_{\mathrm{L}}(t)\approx I_{\mathrm{L}}$ 不成立；当然实际平均电流值也与按照原公式计算的不同。
+
+\exampletitle[exa0402]{Buck 变换器的 DCM 稳态分析}
+
+\examplesubheading{等效电路}
+
+\InsertFigure{pic0404}
+
+共有 3 个状态与 2 个储能元器件，因此共 6 条方程。三个状态分别持续 $D_1T_{\mathrm{s}}$、$D_2T_{\mathrm{s}}$ 和 $D_3T_{\mathrm{s}}$，其中 $D_1+D_2+D_3=1$，$D_1=D$，$i_{\mathrm{L}}(t)$ 必须保留瞬时值。
+
+\examplesubheading{状态方程}
+\examplesubheading{小纹波近似}
+
+接状态 1 时，
+\InsertEquation{equ0408}
+
+\examplesubheading{变换比与平均状态量}
+
+由伏秒平衡，
+\begingroup
+\allowdisplaybreaks[1]
+\InsertEquation{equ0411}
+又有三角形电流波形的高度
+\InsertEquation{equ0415}
+利用三角形面积，
+\InsertEquation{equ0416}
+\endgroup
+
+联立
+\InsertEquation{equ0418}
+得
+\InsertEquation{equ0419}
+令 $D_1=D$，合并 CCM 与 DCM 的结果，有
+\InsertEquation{equ0420}
+
+\examplesubheading{电感电流与电容电压纹波}
+
+\InsertFigure{pic0405}
+
+由电感得电流纹波峰峰值：
+\InsertEquation{equ0421}
+由式 \eqref{equ0416} 与图 \ref{pic0405} 得电流纹波幅值，即电流峰值与平均值之差为
+\InsertEquation{equ0422}
+
+由更复杂的关系可得电压纹波。由式 \eqref{equ0414} 得
+\InsertEquation{equ0424}
+图 \ref{pic0405} 中，$i_{\mathrm{L}}(t)$ 在 $t_1$、$t_2$ 时刻等于 $I_{\mathrm{L}}$。由相似三角形得
+\InsertEquation{equ0425}
+从 $t_1$ 到 $t_2$，电容充电，充电量 $Q$ 等于阴影三角形的面积。由电容得电压纹波，
+\InsertEquation{equ0426}
+当 $D_3=0$ 时，原式退化为 $\Delta v_{\mathrm{out,pp}}\approx\Delta i_{\mathrm{L,pp}}T_{\mathrm{s}}/(8C)$，与式 \eqref{equ0130} 一致。
+
+两种工作模式下的变换比如图 \ref{pic0406} 所示。
+
+\InsertFigure{pic0406}
+
+为了增加 $D$ 的控制力，并使系统对 $D$ 保持合理的敏感性，应使系统尽量工作在 CCM、重载下。
+
+\exampletitle[exa0403]{Boost 变换器的 DCM 稳态分析}
+
+以 Boost 为例，连续导通模式下有
+\InsertEquation{equ0427}
+
+\begingroup
+\InsertFigure{pic0407}
+
+令
+\InsertEquation{equ0429}
+边界处 $I_{\mathrm{L}}=\Delta i_{\mathrm{L,pk}}$，即
+\InsertEquation{equ0430}
+$K>K_{\mathrm{crit}}(D)$ 时为 CCM，$K<K_{\mathrm{crit}}(D)$ 时为 DCM。$K_{\mathrm{crit}}(D)$ 的最大值为
+\InsertEquation{equ0431}
+
+\InsertFigure{pic0408}
+
+\examplesubheading{等效电路}
+
+\InsertFigure{pic0409}
+\endgroup
+
+共有 3 个状态与 2 个储能元器件，因此共 6 条方程。三个状态分别持续 $D_1T_{\mathrm{s}}$、$D_2T_{\mathrm{s}}$ 和 $D_3T_{\mathrm{s}}$，其中 $D_1+D_2+D_3=1$，$D_1=D$，$i_{\mathrm{L}}(t)$ 必须保留瞬时值。
+
+\examplesubheading{状态方程}
+\examplesubheading{小纹波近似}
+
+\begingroup
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+接状态 1 时，
+\InsertEquation{equ0432}
+\endgroup
+
+\examplesubheading{变换比与平均状态量}
+
+由伏秒平衡，
+\begingroup
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\InsertEquation{equ0435}
+又有三角形电流波形的高度
+\InsertEquation{equ0439}
+利用三角形面积，
+\InsertEquation{equ0440}
+
+联立
+\InsertEquation{equ0443}
+得
+\InsertEquation{equ0444}
+令 $D_1=D$，合并 CCM 与 DCM 的结果，有
+\InsertEquation{equ0446}
+\endgroup
+
+\examplesubheading{电感电流与电容电压纹波}
+
+\InsertFigure{pic0410}
+
+\begingroup
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+由电感得电流纹波峰峰值：
+\InsertEquation{equ0447}
+由式 \eqref{equ0440} 与图 \ref{pic0410} 得电流纹波幅值，即峰峰值与平均值之差为
+\InsertEquation{equ0448}
+
+由更复杂的关系可得电压纹波。由式 \eqref{equ0438} 得
+\InsertEquation{equ0450}
+图 \ref{pic0410} 中，二极管在 $t_1$ 导通，$i_{\mathrm{D}}(t)$ 在 $t_2$ 降至 $I_{\mathrm{D}}$。由相似三角形得
+\InsertEquation{equ0451}
+从 $t_1$ 到 $t_2$，电容充电，充电量 $Q$ 等于阴影三角形的面积。由电容得电压纹波，
+\InsertEquation{equ0452}
+当 $D_3=0$ 时，原式退化为 $\Delta v_{\mathrm{out,pp}}\approx(1+D)^2 V_{\mathrm{out}}T_{\mathrm{s}}/(4RC)$。二极管导通后期，电感电流降至负载电流以下，电容开始放电，因此电压纹波峰峰值比式 \eqref{equ0143} 的结果多出 $(1-D)^2 V_{\mathrm{out}}T_{\mathrm{s}}/(4RC)$；在 DCM 下，当 $4D^2/K\gg 1$ 时，由式 \eqref{equ0445} 得
+\InsertEquation{equ0453}
+\endgroup
+
+两种工作模式下的变换比如图 \ref{pic0411} 所示。
+
+\InsertFigure{pic0411}
+
+表\ref{tab0402}是基本变换器的相关特性。其中 $K=2L/(RT_{\mathrm{s}})$，当 $K<K_{\mathrm{crit}}$ 时进入 DCM；对于 \textup{\'{C}uk}、SEPIC 和 Zeta 变换器，两电感互不耦合时，取 $L=L_1L_2/(L_1+L_2)$。
+\InsertTable{tab0402}
+
+\clearpage
+
+\section{第四章符号汇总}
+
+本节汇总本章主要符号。大写表示直流分量或平均值，小写表示瞬时量，$x$ 和 $y$ 表示任意字符串。未列举的符号不是主要符号。
+
+\InsertTable{tab0403}
+
+\InsertTable{tab0404}

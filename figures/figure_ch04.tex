@@ -1,0 +1,760 @@
+% chktex-file 1
+% chktex-file 2
+% chktex-file 3
+% chktex-file 8
+% chktex-file 11
+% chktex-file 12
+% chktex-file 24
+% chktex-file 26
+% chktex-file 36
+% chktex-file 44
+
+\DefineFigure{pic0401}{
+  \begin{figure}[!htbp]
+    \centering
+    \begin{notescircuit}[scale=0.9]
+      \ctikzset{tripoles/nigfete/base width=0.32,tripoles/nigfete/gate width=0.40}
+      \node[nigfete,nogate,rotate=90,anchor=center] (q) at (1.5,2.2) {};
+      \draw (q.inner down |- q.nogate) -- ++(0,-0.22);
+      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2.2) -- (q.D);
+      \draw (q.S) -- (2.7,2.2) to[L,l=$L$,name=ind] (4.7,2.2) -- (6.0,2.2);
+      \draw (2.7,0) to[D-,l_=$\mathrm{D}_1$] (2.7,2.2);
+      \draw (4.7,2.2) to[C,l_=$C$] (4.7,0);
+      \draw (6.0,2.2) to[european resistor,l_=$R$] (6.0,0) -- (0,0);
+      \node[above] at (q.center) {$\mathrm{Q}_1$};
+      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}\;-$};
+      \draw[-{Latex[length=1.5mm]}] (2.8,2.2) -- (3.2,2.2) node[midway,above] {$i_{\mathrm{L}}$};
+      \draw[-{Latex[length=1.5mm]}] (4.7,2.05) -- (4.7,1.65) node[midway,right] {$i_{\mathrm{C}}$};
+      \draw[-{Latex[length=1.5mm]}] (2.7,0.15) -- (2.7,0.55) node[midway,left] {$i_{\mathrm{D}}$};
+      \foreach \x in {2.7,4.7} {\node[circ] at (\x,0) {};\node[circ] at (\x,2.2) {};}
+      \node[left=1pt] at (0,1.45) {$+$};\node[left=1pt] at (0,0.75) {$-$};
+      \node[right] at (6,2.2) {$+$};\node[right] at (6,0) {$-$};
+      \node[right] at (6,1.1) {$v_{\mathrm{out}}$};
+    \end{notescircuit}
+    \caption{Buck 变换器原电路}
+    \label{pic0401}
+  \end{figure}
+}
+
+\DefineFigure{pic0402}{
+  \begin{figure}[H]
+    \centering
+    \begin{notesplot}[x=1cm,y=0.79cm]
+      \def\xone{3.60}
+      \def\xtwo{7.36}
+      \def\xperiod{9}
+      \def\xend{10.3}
+      \def\ytiming{8.95}
+      \pgfmathsetmacro{\ccmtop}{\ytiming+0.38/0.79}
+      \def\dcmpeak{1.7}
+      \pgfmathsetmacro{\dcmmean}{\dcmpeak*\xtwo/(2*\xperiod)}
+      \foreach \x in {\xone,\xtwo,\xperiod} {
+          \draw[guide] (\x,0) -- (\x,\ytiming);
+        }
+      \foreach \a/\b/\d in {0/\xone/1,\xone/\xtwo/2,\xtwo/\xperiod/3} {
+          \draw[measure] (\a,\ytiming) -- node[above] {$D_{\d}T_{\mathrm{s}}$} (\b,\ytiming);
+        }
+      \foreach \base/\mode/\axistop in {6/CCM/\ccmtop,3/临界状态/5.47,0/DCM/2.47} {
+          \draw[axis] (0,\base) -- (\xend,\base) node[right] {$t$};
+          \draw[axis] (0,\base) -- (0,\axistop) node[left] {$i_{\mathrm{L}}(t)$};
+          \node[left] at (0,\base) {$0$};
+          \node[anchor=north east] at ({\xend+0.25},{\base+2.40}) {\mode};
+        }
+      \draw[guide] (0,7.42) -- (\xend,7.42);
+      \node[above right,inner sep=2pt] at (0.12,7.42) {$I_{\mathrm{L}}$};
+      \draw[waveform] (0,6.42) -- (\xone,8.42) -- (\xperiod,6.42)
+      -- (\xend,{6.42+2*(\xend-\xperiod)/\xone});
+      \draw[guide] (0,4) -- (\xend,4);
+      \node[above right,inner sep=2pt] at (0.12,4) {$I_{\mathrm{L}}=\Delta i_{\mathrm{L,pk}}$};
+      \draw[waveform] (0,3) -- (\xone,5) -- (\xperiod,3)
+      -- (\xend,{3+2*(\xend-\xperiod)/\xone});
+      \draw[guide] (0,\dcmmean) -- (\xend,\dcmmean);
+      \node[above right,inner sep=2pt] at (0.12,\dcmmean) {$I_{\mathrm{L}}$};
+      \draw[waveform] (0,0) -- (\xone,\dcmpeak) -- (\xtwo,0) -- (\xperiod,0)
+      -- (\xend,{\dcmpeak*(\xend-\xperiod)/\xone});
+      \node[below] at (\xone,0) {$D_1T_{\mathrm{s}}$};
+      \node[below,xshift=-4pt] at (\xtwo,0) {$(D_1+D_2)T_{\mathrm{s}}$};
+      \node[below] at (\xperiod,0) {$T_{\mathrm{s}}$};
+    \end{notesplot}
+    \caption{负载减轻时 Buck 电感电流变化情况}
+    \label{pic0402}
+  \end{figure}
+}
+
+\DefineFigure{pic0403}{
+  \begin{figure}[H]
+    \centering
+    \newcommand{\buckmodeplot}[2]{%
+      \begin{notesplot}[x=5.15cm,y=1.5cm]
+        \draw[axis] (0,0) -- (1.15,0) node[right] {$D$};
+        \draw[axis] (0,0) -- (0,2.25) node[left] {$K$};
+        \node[below left] at (0,0) {$0$};
+        \node[below] at (1,0) {$1$};
+        \begin{scope}[yscale=0.80]
+          \foreach \y in {1,2} {
+              \draw (0,\y) -- (0.015,\y);
+              \node[left] at (0,\y) {$\y$};
+            }
+          \def\ymode{1.52}
+          \draw[guide] (0,#1) -- (1.05,#1) node[right] {$K$};
+          \draw[guide] (1,0) -- (1,\ymode);
+          #2
+          \draw[waveform] (0,1) -- node[pos=0.40,above,sloped] {$K_{\mathrm{crit}}=1-D$} (1,0);
+        \end{scope}
+      \end{notesplot}%
+    }
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \buckmodeplot{0.40}{
+        \draw[guide] (0.6,0) -- (0.6,\ymode);
+        \draw[measure] (0,\ymode) -- node[above] {DCM} (0.6,\ymode);
+        \draw[measure] (0.6,\ymode) -- node[above] {CCM} (1,\ymode);
+      }
+      \caption{$K<1$，轻载}
+      \label{pic0403a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \buckmodeplot{1.18}{
+        \draw[measure] (0,\ymode) -- node[above] {CCM} (1,\ymode);
+      }
+      \caption{$K>1$，重载}
+      \label{pic0403b}
+    \end{subfigure}
+    \caption{Buck 变换器的工作模式}
+    \label{pic0403}
+  \end{figure}
+}
+
+\DefineFigure{pic0404}{
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.9]
+        \ctikzset{
+          tripoles/nigfete/base width=0.32,
+          tripoles/nigfete/gate width=0.40
+        }
+        \coordinate (gnd-a) at (0,0);
+        \node[
+          nigfete,
+          nogate,
+          rotate=90,
+          anchor=center
+        ] (q-a) at (1.55,2.0) {};
+        \draw (gnd-a)
+        to[V, l_=$V_{\mathrm{in}}$, name=vin-a] (0,2.0)
+        -- (q-a.D);
+        \node[left=1pt] at (0,1.35) {$+$};
+        \node[left=1pt] at (0,0.65) {$-$};
+        \draw (q-a.inner down |- q-a.nogate) -- ++(0,-0.22);
+        \node[above] at (q-a.center) {$\mathrm{Q}$};
+        \draw (q-a.S) -- ++(0.35,0) coordinate (sw-a)
+        to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-a] ++(2.2,0) coordinate (out-a)
+        -- ++(1.05,0) coordinate (load-a);
+        \node[below=4pt] at (ind-a.center)
+        {$+\;v_{\mathrm{L}}\;-$};
+        \draw (sw-a |- gnd-a) to[D-, l_=$\mathrm{D}$] (sw-a);
+        \draw (out-a) to[C, l_=$C$] (out-a |- gnd-a);
+        \draw[-{Latex[length=1.5mm]}] (out-a) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-a) to[european resistor, l_=$R$] (load-a |- gnd-a);
+        \draw (load-a |- gnd-a) -- (gnd-a);
+        \node[right] at (load-a) {$+$};
+        \node[right] at (load-a |- gnd-a) {$-$};
+        \path (load-a) -- node[right] {$v_{\mathrm{out}}$} (load-a |- gnd-a);
+      \end{notescircuit}
+      \caption{原电路}
+      \label{pic0404a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.9]
+        \coordinate (gnd-b) at (0,0);
+        \coordinate (throw-one) at (1.45,2.0);
+        \coordinate (throw-two) at (1.83,1.25);
+        \coordinate (pole) at (2.2,2.0);
+        \draw (gnd-b)
+        to[V, l_=$V_{\mathrm{in}}$, name=vin-b] (0,2.0)
+        -- (throw-one);
+        \node[left=1pt] at (0,1.35) {$+$};
+        \node[left=1pt] at (0,0.65) {$-$};
+        \draw (throw-two) -- (throw-two |- gnd-b) -- (gnd-b);
+        \node[ocirc] at (throw-one) {};
+        \node[ocirc] at (throw-two) {};
+        \draw (pole) -- (1.58,1.58);
+        \node[above] at (throw-one) {$1$};
+        \node[left] at (throw-two) {$2$};
+        \draw (pole) -- ++(0.35,0)
+        to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-b] ++(2.2,0) coordinate (out-b)
+        -- ++(1.05,0) coordinate (load-b);
+        \node[below=4pt] at (ind-b.center)
+        {$+\;v_{\mathrm{L}}\;-$};
+        \node[ocirc] at (pole) {};
+        \draw (out-b) to[C, l_=$C$] (out-b |- gnd-b);
+        \draw[-{Latex[length=1.5mm]}] (out-b) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-b) to[european resistor, l_=$R$] (load-b |- gnd-b);
+        \draw (load-b |- gnd-b) -- (gnd-b);
+        \node[right] at (load-b) {$+$};
+        \node[right] at (load-b |- gnd-b) {$-$};
+        \path (load-b) -- node[right] {$v_{\mathrm{out}}$} (load-b |- gnd-b);
+      \end{notescircuit}
+      \caption{等效电路}
+      \label{pic0404b}
+    \end{subfigure}\par\medskip
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.83]
+        \coordinate (gnd-c) at (0,0);
+        \draw (gnd-c)
+        to[V, l_=$V_{\mathrm{in}}$, name=vin-c] (0,1.8)
+        to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-c] (2.55,1.8) coordinate (out-c)
+        -- ++(1.05,0) coordinate (load-c);
+        \node[left=1pt] at (0,1.25) {$+$};
+        \node[left=1pt] at (0,0.55) {$-$};
+        \node[below=4pt] at (ind-c.center)
+        {$+\;v_{\mathrm{L}}\;-$};
+        \draw (out-c) to[C, l_=$C$] (out-c |- gnd-c);
+        \draw[-{Latex[length=1.5mm]}] (out-c) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-c) to[european resistor, l_=$R$] (load-c |- gnd-c);
+        \draw (load-c |- gnd-c) -- (gnd-c);
+        \node[right] at (load-c) {$+$};
+        \node[right] at (load-c |- gnd-c) {$-$};
+        \path (load-c) -- node[right] {$v_{\mathrm{out}}$} (load-c |- gnd-c);
+      \end{notescircuit}
+      \caption{状态 1}
+      \label{pic0404c}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.83]
+        \coordinate (gnd-d) at (0,0);
+        \draw (gnd-d)
+        -- (0,1.8)
+        to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-d] (2.55,1.8) coordinate (out-d)
+        -- ++(1.05,0) coordinate (load-d);
+        \node[below=4pt] at (ind-d.center)
+        {$+\;v_{\mathrm{L}}\;-$};
+        \draw (out-d) to[C, l_=$C$] (out-d |- gnd-d);
+        \draw[-{Latex[length=1.5mm]}] (out-d) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-d) to[european resistor, l_=$R$] (load-d |- gnd-d);
+        \draw (load-d |- gnd-d) -- (gnd-d);
+        \node[right] at (load-d) {$+$};
+        \node[right] at (load-d |- gnd-d) {$-$};
+        \path (load-d) -- node[right] {$v_{\mathrm{out}}$} (load-d |- gnd-d);
+      \end{notescircuit}
+      \caption{状态 2}
+      \label{pic0404d}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.83]
+        \coordinate (gnd-e) at (0,0);
+        \coordinate (out-e) at (0,1.8);
+        \coordinate (load-e) at (3.6,1.8);
+        \draw (out-e) -- (load-e);
+        \draw (out-e) to[C, l_=$C$] (gnd-e);
+        \draw[-{Latex[length=1.5mm]}] (out-e) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-e) to[european resistor, l_=$R$] (load-e |- gnd-e) -- (gnd-e);
+        \node[right] at (load-e) {$+$};
+        \node[right] at (load-e |- gnd-e) {$-$};
+        \path (load-e) -- node[right] {$v_{\mathrm{out}}$} (load-e |- gnd-e);
+      \end{notescircuit}
+      \caption{状态 3}
+      \label{pic0404e}
+    \end{subfigure}
+    \caption{Buck 变换器及其 DCM 各状态等效电路}
+    \label{pic0404}
+  \end{figure}
+}
+
+\DefineFigure{pic0405}{
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+      axis/.style={-{Latex[length=2.2mm]}, line width=0.6pt},
+      guide/.style={densely dashed, draw=black, line width=0.4pt},
+      waveform/.style={line width=0.9pt},
+      duration/.style={{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, line width=0.5pt},
+      every node/.style={font=\small}
+      ]
+      \def\xone{3.375}
+      \def\xtwo{6.75}
+      \def\xperiod{9}
+      \def\xwaveend{10.3}
+      \def\xpk{8.55}
+      \def\xmeasure{10.65}
+      \def\xaxisend{11.25}
+      \def\ytiming{5.95}
+      \def\vzero{4.55}
+      \def\vhigh{5.45}
+      \def\vlow{3.65}
+      \def\ipeak{2.1}
+      \pgfmathsetmacro{\imean}{\ipeak*\xtwo/(2*\xperiod)}
+      \pgfmathsetmacro{\xcharge}{\xone*\imean/\ipeak}
+      \pgfmathsetmacro{\xdischarge}{\xtwo-(\xtwo-\xone)*\imean/\ipeak}
+
+      \fill[gray!30] (0,\vzero) rectangle (\xone,\vhigh);
+      \fill[gray!30] (\xone,\vlow) rectangle (\xtwo,\vzero);
+      \fill[gray!30] (\xcharge,\imean) -- (\xone,\ipeak) -- (\xdischarge,\imean) -- cycle;
+      \foreach \x in {\xone,\xtwo,\xperiod} {
+          \draw[guide] (\x,0) -- (\x,\ytiming);
+        }
+      \foreach \a/\b/\n in {0/\xone/1,\xone/\xtwo/2,\xtwo/\xperiod/3} {
+          \draw[duration] (\a,\ytiming) -- node[above] {$D_\n T_{\mathrm{s}}$} (\b,\ytiming);
+          \node[below] at ({(\a+\b)/2},-0.47) {$(\n)$};
+        }
+
+      \draw[axis] (0,\vzero) -- (\xaxisend,\vzero) node[right] {$t$};
+      \draw[axis] (0,3.25) -- (0,6.33) node[left] {$v_{\mathrm{L}}(t)$};
+      \draw[guide] (0,\vlow) -- (\xone,\vlow);
+      \draw[waveform] (0,\vhigh) -- (\xone,\vhigh) -- (\xone,\vlow) -- (\xtwo,\vlow)
+      -- (\xtwo,\vzero) -- (\xperiod,\vzero) -- (\xperiod,\vhigh) -- (\xwaveend,\vhigh);
+      \node[left] at (0,\vhigh) {$V_{\mathrm{in}}-V_{\mathrm{out}}$};
+      \node[left] at (0,\vzero) {$0$};
+      \node[left] at (0,\vlow) {$-V_{\mathrm{out}}$};
+
+      \draw[axis] (0,0) -- (\xaxisend,0) node[right] {$t$};
+      \draw[axis] (0,0) -- (0,2.95) node[left] {$i_{\mathrm{L}}(t)$};
+      \draw[guide] (0,\imean) -- (\xperiod,\imean);
+      \node[left] at (0,\imean) {$I_{\mathrm{L}}$};
+      \foreach \x/\n in {\xcharge/1,\xdischarge/2} {
+          \draw[guide] (\x,\imean) -- (\x,0) node[below] {$t_\n$};
+          \fill (\x,\imean) circle (1.1pt);
+        }
+      \node[fill=gray!30,inner sep=1pt] at (\xone,{\imean+(\ipeak-\imean)/3}) {$Q$};
+      \draw[guide] (\xone,\ipeak) -- (\xmeasure,\ipeak);
+      \draw[waveform] (0,0) -- (\xone,\ipeak) -- (\xtwo,0) -- (\xperiod,0)
+      -- (\xwaveend,{\ipeak*(\xwaveend-\xperiod)/\xone});
+      \node at ({\xone/2},2.65)
+      {$i'_{\mathrm{L}}\approx\dfrac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}$};
+      \node at ({(\xone+\xtwo)/2},2.65)
+      {$i'_{\mathrm{L}}\approx-\dfrac{V_{\mathrm{out}}}{L}$};
+      \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, line width=0.6pt]
+      (\xpk,\imean) -- node[left] {$\Delta i_{\mathrm{L,pk}}$} (\xpk,\ipeak);
+      \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, line width=0.6pt]
+      (\xmeasure,0) -- node[right] {$\Delta i_{\mathrm{L,pp}}$} (\xmeasure,\ipeak);
+      \node[left] at (0,0) {$0$};
+      \node[below] at (\xone,0) {$D_1T_{\mathrm{s}}$};
+      \node[below] at (\xtwo,0) {$(D_1+D_2)T_{\mathrm{s}}$};
+      \node[below] at (\xperiod,0) {$T_{\mathrm{s}}$};
+    \end{tikzpicture}
+    \vspace{-0.2cm}
+    \caption{DCM 下 Buck 变换器一个开关周期内的电感电压和电流波形}
+    \vspace{-0.5cm}
+    \label{pic0405}
+  \end{figure}
+}
+
+\DefineFigure{pic0406}{
+  \begin{figure}[H]
+    \centering
+    \begin{notesplot}[x=8cm,y=5cm]
+      \draw[axis] (0,0)--(1.1,0) node[right] {$D$};
+      \draw[axis] (0,0)--(0,1.1) node[left] {$M(D,K)$};
+      \foreach \x in {0.2,0.4,0.6,0.8,1} {\draw (\x,0)--(\x,0.015);\node[below] at (\x,0) {$\x$};}
+      \foreach \y in {0.2,0.4,0.6,0.8,1} {\draw (0,\y)--(0.01,\y);\node[left] at (0,\y) {$\y$};}
+      \node[below left] at (0,0) {$0$};
+      \draw[waveform] (0,0)--(1,1);
+      \foreach \k/\sty in {0.01/solid,0.1/dashed,0.5/densely dotted} {
+          \pgfmathsetmacro{\boundary}{1-\k}
+          \draw[waveform,\sty] plot[domain=0:\boundary,samples=90,variable=\d]
+          (\d,{2*\d/(\d+sqrt(\d*\d+4*\k))});
+        }
+      \node[above,rotate=24] at (0.23,0.88) {$K=0.01$};
+      \node[above,rotate=35] at (0.40,0.69) {$K=0.1$};
+      \node[above,rotate=32] at (0.24,0.32) {$K=0.5$};
+      \node at (0.13,1.04) {DCM};
+      \node[below right] at (0.72,0.7) {CCM};
+      \node[right] at (0.33,0.21) {$K\ge1$};
+      \draw[guide,-{Latex[length=1.7mm]}] (0.92,0.6)--(0.03,0.6);
+      \node[below,align=center] at (0.77,0.59) {恒压输出\\负载减轻};
+    \end{notesplot}
+    \caption{Buck 变换器在不同负载下的变换比}
+    \label{pic0406}
+  \end{figure}
+}
+
+\DefineFigure{pic0407}{
+  \newcommand{\boostoriginalcircuit}{%
+    \begin{notescircuit}[scale=0.9]
+      \ctikzset{
+        tripoles/nigfete/base width=0.32,
+        tripoles/nigfete/gate width=0.40
+      }
+      \coordinate (gnd-ba) at (0,0);
+      \node[nigfete, nogate, anchor=center] (q-ba) at (2.25,0.95) {};
+      \draw (gnd-ba)
+      to[V, l_=$V_{\mathrm{in}}$, name=vin-ba] (0,2.0)
+      to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-ba] (2.25,2.0) coordinate (sw-ba)
+      to[D-, l=$\mathrm{D}$] (3.65,2.0)
+      -- ++(0.6,0) coordinate (out-ba)
+      -- ++(1.05,0) coordinate (load-ba);
+      \draw[-{Latex[length=1.5mm]}] (3.65,2.0) -- (out-ba) node[midway,above] {$i_{\mathrm{D}}$};
+      \draw (sw-ba) -- (q-ba.D);
+      \draw (q-ba.S) -- (q-ba.S |- gnd-ba);
+      \draw (q-ba.inner down -| q-ba.nogate) -- ++(-0.22,0);
+      \node[left=11pt] at (q-ba.center) {$\mathrm{Q}$};
+      \node[left=1pt] at (0,1.35) {$+$};
+      \node[left=1pt] at (0,0.65) {$-$};
+      \node[below=4pt] at (ind-ba.center)
+      {$+\;v_{\mathrm{L}}\;-$};
+      \draw (out-ba) to[C, l_=$C$] (out-ba |- gnd-ba);
+      \draw[-{Latex[length=1.5mm]}] (out-ba) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+      \draw (load-ba) to[european resistor, l_=$R$] (load-ba |- gnd-ba);
+      \draw (load-ba |- gnd-ba) -- (gnd-ba);
+      \node[right] at (load-ba) {$+$};
+      \node[right] at (load-ba |- gnd-ba) {$-$};
+      \path (load-ba) -- node[right] {$v_{\mathrm{out}}$} (load-ba |- gnd-ba);
+    \end{notescircuit}%
+  }
+
+  \begin{figure}[H]
+    \vspace{-0.35cm}
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \begin{minipage}[c][3.55cm][c]{\linewidth}
+        \centering
+        \boostoriginalcircuit
+      \end{minipage}
+      \caption{原电路}
+      \label{pic0407a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\linewidth}
+      \centering
+      \begin{minipage}[c][3.55cm][c]{\linewidth}
+        \centering
+        \begin{notesplot}[x=0.88cm,y=0.72cm]
+          \def\xduty{2.15}
+          \def\xperiod{5}
+          \def\ytiming{3.4}
+          \draw[guide] (\xduty,0) -- (\xduty,\ytiming);
+          \draw[guide] (\xperiod,0) -- (\xperiod,\ytiming);
+          \draw[measure] (0,\ytiming) -- node[above] {$DT_{\mathrm{s}}$} (\xduty,\ytiming);
+          \draw[measure] (\xduty,\ytiming) -- node[above] {$D'T_{\mathrm{s}}$} (\xperiod,\ytiming);
+          \draw[axis] (0,0) -- (5.95,0) node[right] {$t$};
+          \draw[axis] (0,0) -- (0,3.8) node[left] {$i_{\mathrm{L}}(t)$};
+          \draw[guide] (0,1.85) -- (5.6,1.85);
+          \draw[guide] (\xduty,2.45) -- (5.6,2.45);
+          \draw[waveform] (0,1.25) -- (\xduty,2.45) -- (\xperiod,1.25)
+          -- (5.7,{1.25+1.2*(5.7-\xperiod)/\xduty});
+          \draw[measure] (5.6,1.85) -- node[right,inner sep=1pt] {$\Delta i_{\mathrm{L,pk}}$} (5.6,2.45);
+          \node[above right,inner sep=2pt] at (\xduty,2.5) {$i_{\mathrm{L}}(DT_{\mathrm{s}})$};
+          \node at ({\xduty/2},0.65) {$i'_{\mathrm{L}}\approx\dfrac{V_{\mathrm{in}}}{L}$};
+          \node at ({(\xduty+\xperiod)/2},0.65) {$i'_{\mathrm{L}}\approx\dfrac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}$};
+          \node[left] at (0,1.85) {$I_{\mathrm{L}}$};
+          \node[left] at (0,0) {$0$};
+          \node[below] at (\xduty,0) {$DT_{\mathrm{s}}$};
+          \node[below] at (\xperiod,0) {$T_{\mathrm{s}}$};
+        \end{notesplot}
+      \end{minipage}
+      \caption{CCM 下的电感电流波形}
+      \label{pic0407b}
+    \end{subfigure}
+    \vspace{-0.15cm}
+    \caption{Boost 变换器及其在 CCM 下的电感电流波形}
+    \vspace{-0.5cm}
+    \label{pic0407}
+  \end{figure}
+}
+
+\DefineFigure{pic0408}{
+  \begin{figure}[H]
+    \centering
+    \newcommand{\boostmodeplot}[2]{%
+      \begin{notesplot}[x=4.75cm,y=16cm]
+        \draw[axis] (0,0) -- (1.09,0) node[right] {$D$};
+        \draw[axis] (0,0) -- (0,0.19) node[left] {$#1$};
+        \node[below left] at (0,0) {$0$};
+        \node[below] at (1,0) {$1$};
+        \foreach \y in {0.05,0.10,0.15} {
+            \draw (0,\y) -- (0.015,\y);
+            \node[left] at (0,\y) {$\y$};
+          }
+        \draw[waveform,name path=boostboundary] plot[domain=0:1,samples=121,variable=\d] (\d,{\d*(1-\d)^2});
+        #2
+      \end{notesplot}%
+    }
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \boostmodeplot{K_{\mathrm{crit}}(D)}{
+        \draw[guide] ({1/3},0) -- ({1/3},{4/27}) -- (0.73,{4/27});
+        \node[above] at (0.64,{4/27}) {$4/27$};
+        \node[below] at ({1/3},0) {$1/3$};
+      }
+      \caption{临界函数及其最大值}
+      \label{pic0408a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \boostmodeplot{K}{
+      \foreach \y/\lab in {0.05/{K_1},0.09/K,0.16/{K_2}} {
+      \draw[guide] (0,\y) -- (1.03,\y) node[right] {$\lab$};
+      }
+      \path[name path=boostload] (0,0.09) -- (1,0.09);
+      \path[name intersections={of=boostload and boostboundary,by={leftlimit,rightlimit}}];
+      \foreach \pt in {leftlimit,rightlimit} {
+          \draw[guide] (\pt |- 0,0) -- (\pt |- 0,0.17);
+        }
+      \node[rotate=90] at (0.055,0.122) {CCM};
+      \node at (0.36,0.115) {DCM};
+      \node at (0.725,0.115) {CCM};
+      \draw[axis] (0.95,0.10) -- (0.95,0.15) node[midway,left,inner sep=1pt] {$R\downarrow$};
+      \draw[axis] (0.95,0.085) -- (0.95,0.055) node[midway,left,inner sep=1pt] {$R\uparrow$};
+      }
+      \caption{改变负载电阻后的工作区间}
+      \label{pic0408b}
+    \end{subfigure}
+    \vspace{-0.2cm}
+    \caption{Boost 变换器的临界条件与负载影响}
+    \vspace{-0.45cm}
+    \label{pic0408}
+  \end{figure}
+}
+
+\DefineFigure{pic0409}{
+  \begin{figure}[H]
+    \vspace{-0.35cm}
+    \centering
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \boostoriginalcircuit
+      \caption{原电路}
+      \label{pic0409a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.9]
+        \coordinate (gnd-bb) at (0,0);
+        \coordinate (pole-bb) at (2.15,2.0);
+        \coordinate (throw-one-bb) at (2.55,1.25);
+        \coordinate (throw-two-bb) at (2.90,2.0);
+        \draw (gnd-bb)
+        to[V, l_=$V_{\mathrm{in}}$, name=vin-bb] (0,2.0)
+        to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-bb] (pole-bb);
+        \node[ocirc] at (pole-bb) {};
+        \node[ocirc] at (throw-one-bb) {};
+        \node[ocirc] at (throw-two-bb) {};
+        \draw (pole-bb) -- (2.78,1.60);
+        \draw (throw-one-bb) -- (throw-one-bb |- gnd-bb) -- (gnd-bb);
+        \draw (throw-two-bb) -- ++(1.35,0) coordinate (out-bb)
+        -- ++(1.05,0) coordinate (load-bb);
+        \draw[-{Latex[length=1.5mm]}] (3.65,2.0) -- (out-bb) node[midway,above] {$i_{\mathrm{D}}$};
+        \node[left] at (throw-one-bb) {$1$};
+        \node[above] at (throw-two-bb) {$2$};
+        \node[left=1pt] at (0,1.35) {$+$};
+        \node[left=1pt] at (0,0.65) {$-$};
+        \node[below=4pt] at (ind-bb.center)
+        {$+\;v_{\mathrm{L}}\;-$};
+        \draw (out-bb) to[C, l_=$C$] (out-bb |- gnd-bb);
+        \draw[-{Latex[length=1.5mm]}] (out-bb) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-bb) to[european resistor, l_=$R$] (load-bb |- gnd-bb);
+        \draw (load-bb |- gnd-bb) -- (gnd-bb);
+        \node[right] at (load-bb) {$+$};
+        \node[right] at (load-bb |- gnd-bb) {$-$};
+        \path (load-bb) -- node[right] {$v_{\mathrm{out}}$} (load-bb |- gnd-bb);
+      \end{notescircuit}
+      \caption{等效电路}
+      \label{pic0409b}
+    \end{subfigure}\par\medskip
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.83]
+        \coordinate (gnd-bc) at (0,0);
+        \draw (gnd-bc)
+        to[V, l_=$V_{\mathrm{in}}$, name=vin-bc] (0,1.8)
+        to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-bc] (2.05,1.8)
+        -- (2.05,0);
+        \draw (2.85,1.8) coordinate (out-bc)
+        -- ++(1.05,0) coordinate (load-bc);
+        \draw (out-bc) to[C, l_=$C$] (out-bc |- gnd-bc);
+        \draw[-{Latex[length=1.5mm]}] (out-bc) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-bc) to[european resistor, l_=$R$] (load-bc |- gnd-bc);
+        \draw (load-bc |- gnd-bc) -- (gnd-bc);
+        \node[left=1pt] at (0,1.25) {$+$};
+        \node[left=1pt] at (0,0.55) {$-$};
+        \node[below=4pt] at (ind-bc.center)
+        {$+\;v_{\mathrm{L}}\;-$};
+        \node[right] at (load-bc) {$+$};
+        \node[right] at (load-bc |- gnd-bc) {$-$};
+        \path (load-bc) -- node[right] {$v_{\mathrm{out}}$} (load-bc |- gnd-bc);
+      \end{notescircuit}
+      \caption{状态 1}
+      \label{pic0409c}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.83]
+        \coordinate (gnd-bd) at (0,0);
+        \draw (gnd-bd)
+        to[V, l_=$V_{\mathrm{in}}$, name=vin-bd] (0,1.8)
+        to[L, l=$L$, i>^=$i_{\mathrm{L}}$, name=ind-bd] (2.55,1.8) coordinate (out-bd)
+        -- ++(1.05,0) coordinate (load-bd);
+        \node[left=1pt] at (0,1.25) {$+$};
+        \node[left=1pt] at (0,0.55) {$-$};
+        \node[below=4pt] at (ind-bd.center)
+        {$+\;v_{\mathrm{L}}\;-$};
+        \draw (out-bd) to[C, l_=$C$] (out-bd |- gnd-bd);
+        \draw[-{Latex[length=1.5mm]}] (out-bd) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-bd) to[european resistor, l_=$R$] (load-bd |- gnd-bd);
+        \draw (load-bd |- gnd-bd) -- (gnd-bd);
+        \node[right] at (load-bd) {$+$};
+        \node[right] at (load-bd |- gnd-bd) {$-$};
+        \path (load-bd) -- node[right] {$v_{\mathrm{out}}$} (load-bd |- gnd-bd);
+      \end{notescircuit}
+      \caption{状态 2}
+      \label{pic0409d}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.32\linewidth}
+      \centering
+      \begin{notescircuit}[scale=0.83]
+        \coordinate (gnd-e) at (0,0);
+        \coordinate (out-e) at (0,1.8);
+        \coordinate (load-e) at (3.6,1.8);
+        \draw (out-e) -- (load-e);
+        \draw (out-e) to[C, l_=$C$] (gnd-e);
+        \draw[-{Latex[length=1.5mm]}] (out-e) -- ++(0,-0.45) node[pos=0.74,right=1pt,inner sep=1pt] {$i_{\mathrm{C}}$};
+        \draw (load-e) to[european resistor, l_=$R$] (load-e |- gnd-e) -- (gnd-e);
+        \node[right] at (load-e) {$+$};
+        \node[right] at (load-e |- gnd-e) {$-$};
+        \path (load-e) -- node[right] {$v_{\mathrm{out}}$} (load-e |- gnd-e);
+      \end{notescircuit}
+      \caption{状态 3}
+      \label{pic0409e}
+    \end{subfigure}
+    \vspace{-0.15cm}
+    \caption{Boost 变换器及其 DCM 各状态等效电路}
+    \vspace{-0.45cm}
+    \label{pic0409}
+  \end{figure}
+}
+
+\DefineFigure{pic0410}{
+  \begin{figure}[H]
+    \vspace{-0.28cm}
+    \centering
+    \begin{tikzpicture}[
+      yscale=0.93,
+      axis/.style={-{Latex[length=2.2mm]}, line width=0.6pt},
+      guide/.style={densely dashed, draw=black, line width=0.4pt},
+      waveform/.style={line width=0.9pt},
+      duration/.style={{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, line width=0.5pt},
+      every node/.style={font=\small}
+      ]
+      \def\xone{3.5}
+      \def\xtwo{6.50}
+      \def\xperiod{9}
+      \def\xwaveend{10.3}
+      \def\xpk{8.55}
+      \def\xmeasure{10.65}
+      \def\xaxisend{11.25}
+      \def\ytiming{8.97}
+      \def\vzero{7.67}
+      \def\vhigh{8.47}
+      \pgfmathsetmacro{\vlow}{\vzero-(\vhigh-\vzero)*\xone/(\xtwo-\xone)}
+      \def\ipeak{2.1}
+      \pgfmathsetmacro{\imean}{\ipeak*\xtwo/(2*\xperiod)}
+      \pgfmathsetmacro{\idmean}{\ipeak*(\xtwo-\xone)/(2*\xperiod)}
+      \pgfmathsetmacro{\xdischarge}{\xtwo-(\xtwo-\xone)*\idmean/\ipeak}
+
+      \fill[gray!30] (0,\vzero) rectangle (\xone,\vhigh);
+      \fill[gray!30] (\xone,\vlow) rectangle (\xtwo,\vzero);
+      \fill[gray!30] (\xone,\idmean) -- (\xone,\ipeak) -- (\xdischarge,\idmean) -- cycle;
+      \foreach \x in {\xone,\xtwo,\xperiod} {
+          \draw[guide] (\x,0) -- (\x,\ytiming);
+        }
+      \foreach \a/\b/\n in {0/\xone/1,\xone/\xtwo/2,\xtwo/\xperiod/3} {
+          \draw[duration] (\a,\ytiming) -- node[above] {$D_\n T_{\mathrm{s}}$} (\b,\ytiming);
+          \node[below] at ({(\a+\b)/2},-0.47) {$(\n)$};
+        }
+
+      \draw[axis] (0,\vzero) -- (\xaxisend,\vzero) node[right] {$t$};
+      \draw[axis] (0,6.37) -- (0,9.35) node[left] {$v_{\mathrm{L}}(t)$};
+      \draw[guide] (0,\vlow) -- (\xone,\vlow);
+      \draw[waveform] (0,\vhigh) -- (\xone,\vhigh) -- (\xone,\vlow) -- (\xtwo,\vlow)
+      -- (\xtwo,\vzero) -- (\xperiod,\vzero) -- (\xperiod,\vhigh) -- (\xwaveend,\vhigh);
+      \node[left] at (0,\vhigh) {$V_{\mathrm{in}}$};
+      \node[left] at (0,\vzero) {$0$};
+      \node[left] at (0,\vlow) {$V_{\mathrm{in}}-V_{\mathrm{out}}$};
+
+      \begin{scope}[shift={(0,3.12)}]
+        \draw[axis] (0,0) -- (\xaxisend,0) node[right] {$t$};
+        \draw[axis] (0,0) -- (0,2.95) node[left] {$i_{\mathrm{L}}(t)$};
+        \draw[guide] (0,\imean) -- (\xperiod,\imean);
+        \node[left] at (0,\imean) {$I_{\mathrm{L}}$};
+        \draw[guide] (\xone,\ipeak) -- (\xmeasure,\ipeak);
+        \draw[waveform] (0,0) -- (\xone,\ipeak) -- (\xtwo,0) -- (\xperiod,0)
+        -- (\xwaveend,{\ipeak*(\xwaveend-\xperiod)/\xone});
+        \node at ({\xone/2},2.65)
+        {$i'_{\mathrm{L}}\approx\dfrac{V_{\mathrm{in}}}{L}$};
+        \node at ({(\xone+\xtwo)/2},2.65)
+        {$i'_{\mathrm{L}}\approx\dfrac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}$};
+        \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, line width=0.6pt]
+        (\xpk,\imean) -- node[left] {$\Delta i_{\mathrm{L,pk}}$} (\xpk,\ipeak);
+        \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, line width=0.6pt]
+        (\xmeasure,0) -- node[right] {$\Delta i_{\mathrm{L,pp}}$} (\xmeasure,\ipeak);
+        \node[left] at (0,0) {$0$};
+      \end{scope}
+
+      \draw[axis] (0,0) -- (\xaxisend,0) node[right] {$t$};
+      \draw[axis] (0,0) -- (0,2.65) node[left] {$i_{\mathrm{D}}(t)$};
+      \draw[guide] (0,\idmean) -- (\xperiod,\idmean);
+      \draw[guide] (0,\ipeak) -- (\xone,\ipeak);
+      \draw[guide] (\xdischarge,\idmean) -- (\xdischarge,0);
+      \draw[waveform] (0,0) -- (\xone,0) -- (\xone,\ipeak) -- (\xtwo,0) -- (\xwaveend,0);
+      \fill (\xdischarge,\idmean) circle (1.1pt);
+      \node at ({(2*\xone+\xdischarge)/3},{\idmean+(\ipeak-\idmean)/3}) {$Q$};
+      \node at ({(\xone+\xtwo)/2},2.45)
+      {$i'_{\mathrm{D}}\approx\dfrac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}$};
+      \node[left] at (0,\ipeak) {$i_{\mathrm{pk}}$};
+      \node[left,yshift=1.5pt] at (0,\idmean) {$I_{\mathrm{D}}$};
+      \node[left] at (0,0) {$0$};
+      \node[below] at (\xone,0) {$t_1=D_1T_{\mathrm{s}}$};
+      \node[below] at (\xdischarge,0) {$t_2$};
+      \node[below right,inner xsep=0pt] at (\xtwo,0) {$(D_1+D_2)T_{\mathrm{s}}$};
+      \node[below] at (\xperiod,0) {$T_{\mathrm{s}}$};
+    \end{tikzpicture}
+    \vspace{-0.2cm}
+    \caption{DCM 下 Boost 变换器一个开关周期内的电感电压、电感电流与二极管电流波形}
+    \vspace{-0.5cm}
+    \label{pic0410}
+  \end{figure}
+}
+
+\DefineFigure{pic0411}{
+  \begin{figure}[H]
+    \centering
+    \begin{notesplot}[x=8cm,y=1cm]
+      \draw[axis] (0,0) -- (1.1,0) node[right] {$D$};
+      \draw[axis] (0,0) -- (0,5.5) node[left] {$M(D,K)$};
+      \foreach \x in {0.2,0.4,0.6,0.8,1} {
+          \draw (\x,0) -- (\x,0.075);
+          \node[below] at (\x,0) {$\x$};
+        }
+      \foreach \y in {1,2,3,4,5} {
+          \draw (0,\y) -- (0.01,\y);
+          \node[left] at (0,\y) {$\y$};
+        }
+      \node[below left] at (0,0) {$0$};
+      \draw[waveform] plot[domain=0:0.8,samples=121,variable=\d] (\d,{1/(1-\d)});
+      \begin{scope}
+        \clip (0,0) rectangle (1,5);
+        \foreach \k/\sty in {0.01/solid,0.05/dashed,0.1/densely dotted} {
+            \draw[waveform,\sty] plot[domain=0:0.8,samples=241,variable=\d]
+            (\d,{\k<\d*(1-\d)^2 ? (1+sqrt(1+4*\d*\d/\k))/2 : 1/(1-\d)});
+          }
+      \end{scope}
+      \node[above,rotate=51] at (0.27,3.35) {$K=0.01$};
+      \node[above,rotate=29] at (0.54,3.08) {$K=0.05$};
+      \node[above,rotate=21,inner sep=1.7pt] at (0.43,1.96) {$K=0.1$};
+      \node[right] at (0.81,4.75) {CCM};
+      \node at (0.36,5.20) {DCM};
+      \node at (0.47,1.15) {$K\ge4/27$};
+      \draw[guide,-{Latex[length=1.7mm]}] (0.96,2.5) -- (0.03,2.5);
+      \node[below,align=center] at (0.83,2.45) {恒压输出\\负载减轻};
+    \end{notesplot}
+    \caption{Boost 变换器在不同负载下的变换比}
+    \label{pic0411}
+  \end{figure}
+}

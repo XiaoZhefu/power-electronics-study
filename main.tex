@@ -41,6 +41,7 @@
 ]{geometry}
 \RequirePackage[hidelinks,unicode]{hyperref}
 \RequirePackage{longtable}
+\RequirePackage{multirow}
 \RequirePackage{subcaption}
 \RequirePackage{unicode-math}
 \RequirePackage[table]{xcolor}
@@ -60,6 +61,7 @@
 ]{geometry}
 \usepackage[hidelinks,unicode]{hyperref}
 \usepackage{longtable}
+\usepackage{multirow}
 \usepackage{subcaption}
 \usepackage{unicode-math}
 \usepackage[table]{xcolor}
@@ -345,14 +347,17 @@
 \input{equations/equation_ch01}
 \input{equations/equation_ch02}
 \input{equations/equation_ch03}
+\input{equations/equation_ch04}
 \input{figures/figure_header}
 \input{figures/figure_ch01}
 \input{figures/figure_ch02}
 \input{figures/figure_ch03}
+\input{figures/figure_ch04}
 \input{tables/table_header}
 \input{tables/table_ch01}
 \input{tables/table_ch02}
 \input{tables/table_ch03}
+\input{tables/table_ch04}
 
 
 
@@ -367,753 +372,7 @@
 \input{chapters/chapter_ch01}
 \input{chapters/chapter_ch02}
 \input{chapters/chapter_ch03}
-
-\chapter{断续模式（DCM）}
-
-\section{起源}
-
-\exampletitle[exa0401]{Buck 变换器的断续模式}
-
-以 Buck 为例，连续导通模式下有
-\begin{align}
-  I_{\mathrm{L}}=I_{\mathrm{o}}=\frac{V_{\mathrm{o}}}{R}
-                        & =\frac{DV_{\mathrm{in}}}{R}, \label{equ0401}  \\
-  \Delta i_{\mathrm{L}} & =\frac{V_{\mathrm{in}}DD'T_{\mathrm{s}}}{2L}.
-  \label{equ0402}
-\end{align}
-抛去 $V_{\mathrm{in}}$，$I_{\mathrm{L}}$ 只取决于 $R$（负载）；
-$\Delta i_{\mathrm{L}}$ 取决于 $D$、$T_{\mathrm{s}}$ 与 $L$ 三者。
-当 $R$ 变大，$I_{\mathrm{L}}$ 减小，相对纹波有时会很大，超过 $I_{\mathrm{L}}$。
-\reviewnote{“只取决于 $R$”还需固定占空比 $D$；此处沿用前文的纹波峰值定义，
-  $\Delta i_{\mathrm{L}}$ 为峰峰值的一半。}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{notescircuit}[scale=0.9]
-    \ctikzset{tripoles/nigfete/base width=0.32,tripoles/nigfete/gate width=0.40}
-    \node[nigfete,nogate,rotate=90,anchor=center] (q) at (1.5,2.2) {};
-    \draw (q.inner down |- q.nogate) -- ++(0,-0.22);
-    \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2.2) -- (q.D);
-    \draw (q.S) -- (2.7,2.2) to[L,l=$L$,name=ind] (4.7,2.2) -- (6.0,2.2);
-    \draw (2.7,0) to[D-,l_=$\mathrm{D}_1$] (2.7,2.2);
-    \draw (4.7,2.2) to[C,l_=$C$] (4.7,0);
-    \draw (6.0,2.2) to[european resistor,l_=$R$] (6.0,0) -- (0,0);
-    \node[above] at (q.center) {$\mathrm{Q}_1$};
-    \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-    \draw[-{Latex[length=1.5mm]}] (2.8,2.2) -- (3.2,2.2) node[midway,above] {$i_{\mathrm{L}}(t)$};
-    \draw[-{Latex[length=1.5mm]}] (4.7,2.05) -- (4.7,1.65) node[midway,right] {$i_{\mathrm{C}}(t)$};
-    \draw[-{Latex[length=1.5mm]}] (2.7,0.15) -- (2.7,0.55) node[midway,left] {$i_{\mathrm{D}}(t)$};
-    \foreach \x in {2.7,4.7} {\node[circ] at (\x,0) {};\node[circ] at (\x,2.2) {};}
-    \node[left=1pt] at (0,1.45) {$+$};\node[left=1pt] at (0,0.75) {$-$};
-    \node[right] at (6,2.2) {$+$};\node[right] at (6,0) {$-$};
-    \node[right] at (6,1.1) {$v_{\mathrm{o}}(t)$};
-  \end{notescircuit}
-  \caption{Buck 变换器及电压、电流参考方向}
-  \label{pic0401}
-\end{figure}
-
-\section{轻载与重载}
-
-恒压下，$P=V^2/R$，故 $R$ 越小，$P$ 越大，为重载；反之为轻载。
-恒流下，$P=I^2R$，故 $R$ 越大，$P$ 越大，为重载；反之为轻载。
-
-\section{连续导通与断续导通的边界}
-
-其他条件不变，负载减轻时，电感电流由连续导通逐渐到达临界状态，随后进入断续模式。
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{notesplot}[x=1cm,y=0.85cm]
-    \foreach \base/\txt in {6/{CCM},3/{临界状态},0/{DCM}} {
-    \draw[axis] (0,\base) -- (7.0,\base) node[right] {$t$};
-    \draw[axis] (0,\base) -- (0,{\base+2.45}) node[left] {$i_{\mathrm{L}}(t)$};
-    \node[left] at (0,\base) {$0$};
-    \node[right] at (7.2,{\base+1.25}) {\txt};
-    }
-    \draw[guide] (0,7.35) -- (6,7.35) node[right] {$I_{\mathrm{L}}$};
-    \draw[waveform] (0,6.55) -- (2.2,8.15) -- (5.5,6.55) -- (6.6,7.35);
-    \draw[guide] (0,4.0) -- (6,4.0) node[right] {$I_{\mathrm{L}}=\Delta i_{\mathrm{L,pk}}$};
-    \draw[waveform] (0,3) -- (2.2,5.0) -- (5.5,3) -- (6.6,4.0);
-    \draw[waveform] (0,0) -- (2.2,1.7) -- (4.5,0) -- (5.5,0) -- (6.6,0.85);
-    \foreach \x/\lab in {2.2/{D_1T_{\mathrm{s}}},4.5/{(D_1+D_2)T_{\mathrm{s}}},5.5/{T_{\mathrm{s}}}} {
-    \draw[guide] (\x,0) -- (\x,2.05);
-    \node[below] at (\x,-0.02) {$\lab$};
-    }
-    \foreach \a/\b/\lab in {0/2.2/{D_1T_{\mathrm{s}}},2.2/4.5/{D_2T_{\mathrm{s}}},4.5/5.5/{D_3T_{\mathrm{s}}}} {
-    \draw[measure] (\a,-0.75) -- (\b,-0.75) node[midway,below] {$\lab$};
-    }
-  \end{notesplot}
-  \caption{负载减轻时 Buck 电感电流由连续导通进入断续导通}
-  \label{pic0402}
-\end{figure}
-
-边界处 $I_{\mathrm{L}}=\Delta i_{\mathrm{L,pk}}$，即
-\begin{equation}
-  \frac{DV_{\mathrm{in}}}{R}=\frac{DD'T_{\mathrm{s}}V_{\mathrm{in}}}{2L}.
-  \label{equ0403}
-\end{equation}
-当
-\begin{equation}
-  \frac{DV_{\mathrm{in}}}{R}<\frac{DD'T_{\mathrm{s}}V_{\mathrm{in}}}{2L}
-  \quad\Rightarrow\quad \frac{2L}{RT_{\mathrm{s}}}<D'
-  \label{equ0404}
-\end{equation}
-时，令
-\begin{equation}
-  K=\frac{2L}{RT_{\mathrm{s}}},\quad K_{\mathrm{crit}}(D)=D'=1-D,
-  \label{equ0405}
-\end{equation}
-有 $K<K_{\mathrm{crit}}(D)$ 时为 DCM。
-对应的临界负载电阻为
-\begin{equation}
-  R_{\mathrm{crit}}(D)=\frac{2L}{D'T_{\mathrm{s}}}.
-  \label{equ0406}
-\end{equation}
-因此，$K>K_{\mathrm{crit}}(D)$ 或 $R<R_{\mathrm{crit}}(D)$ 时为 CCM；
-$K<K_{\mathrm{crit}}(D)$ 或 $R>R_{\mathrm{crit}}(D)$ 时为 DCM。
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notesplot}[x=4.5cm,y=1.8cm]
-      \draw[axis] (0,0) -- (1.15,0) node[right] {$D$};
-      \draw[axis] (0,0) -- (0,2.25) node[left] {$K$};
-      \draw[waveform] (0,1) -- (1,0);
-      \draw[guide] (0,0.4) -- (1.05,0.4) node[right] {$K$};
-      \draw[guide] (0.6,0) -- (0.6,1.9);
-      \draw[guide] (1,0) -- (1,1.9);
-      \draw[measure] (0.02,1.7) -- (0.6,1.7) node[midway,above] {DCM};
-      \draw[measure] (0.6,1.7) -- (1,1.7) node[midway,above] {CCM};
-      \node[above,rotate=-22] at (0.34,0.72) {$K_{\mathrm{crit}}=1-D$};
-      \node[below left] at (0,0) {$0$};\node[below] at (1,0) {$1$};
-      \foreach \y in {1,2} {\draw (0,\y)--(0.015,\y);\node[left] at (0,\y) {$\y$};}
-    \end{notesplot}
-    \caption{$K<1$，轻载}
-    \label{pic0403a}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notesplot}[x=4.5cm,y=1.8cm]
-      \draw[axis] (0,0) -- (1.15,0) node[right] {$D$};
-      \draw[axis] (0,0) -- (0,2.25) node[left] {$K$};
-      \draw[waveform] (0,1) -- (1,0);
-      \draw[guide] (0,1.4) -- (1.05,1.4) node[right] {$K$};
-      \draw[guide] (1,0) -- (1,2.0);
-      \draw[measure] (0.02,1.9) -- (1,1.9) node[midway,above] {CCM};
-      \node[above,rotate=-22] at (0.34,0.72) {$K_{\mathrm{crit}}=1-D$};
-      \node[below left] at (0,0) {$0$};\node[below] at (1,0) {$1$};
-      \foreach \y in {1,2} {\draw (0,\y)--(0.015,\y);\node[left] at (0,\y) {$\y$};}
-    \end{notesplot}
-    \caption{$K>1$，重载}
-    \label{pic0403b}
-  \end{subfigure}
-  \caption{Buck 变换器的 $K$、$K_{\mathrm{crit}}$ 与工作模式}
-  \label{pic0403}
-\end{figure}
-
-\begin{table}[!htbp]
-  \centering
-  \caption{基本变换器的 CCM--DCM 边界}
-  \label{tab0401}
-  \begingroup
-  \small
-  \renewcommand{\arraystretch}{1.8}
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{ccccc}
-    \toprule
-    \rowcolor{gray!15}
-    变换器         & $K_{\mathrm{crit}}(D)$ & $\displaystyle\max_{0\le D\le1}K_{\mathrm{crit}}$
-                & $R_{\mathrm{crit}}(D)$ & $\displaystyle\max_{0\le D\le1}R_{\mathrm{crit}}$                                                                         \\
-    \midrule
-    Buck        & $1-D$                  & $1$                                               & $\dfrac{2L}{(1-D)T_{\mathrm{s}}}$    & $\dfrac{2L}{T_{\mathrm{s}}}$   \\
-    Boost       & $D(1-D)^2$             & $\dfrac{4}{27}$                                   & $\dfrac{2L}{D(1-D)^2T_{\mathrm{s}}}$ & $\dfrac{27L}{2T_{\mathrm{s}}}$ \\
-    Buck--Boost & $(1-D)^2$              & $1$                                               & $\dfrac{2L}{(1-D)^2T_{\mathrm{s}}}$  & $\dfrac{2L}{T_{\mathrm{s}}}$   \\
-    \bottomrule
-  \end{tabular}
-  \endgroup
-\end{table}
-\reviewnote{表 \ref{tab0401} 保留截图 2 的表头和数值。末列所列数值实际对应
-  $R_{\mathrm{crit}}$ 的最小值，表头疑应为 $\min$；在趋近相应占空比端点时，
-  $R_{\mathrm{crit}}$ 无有限最大值。}
-
-\section{变换比的再分析}
-
-储能元件稳态时，仍有
-\begin{equation}
-  \langle v_{\mathrm{L}}\rangle=0,\quad \langle i_{\mathrm{C}}\rangle=0.
-  \label{equ0407}
-\end{equation}
-小纹波近似中，有 $\Delta v_{\mathrm{o}}\ll V_{\mathrm{o}}$，
-故 $v_{\mathrm{o}}(t)\approx V_{\mathrm{o}}$。
-但 $\Delta i_{\mathrm{L}}>I_{\mathrm{L}}$，故不能推出 $i_{\mathrm{L}}(t)\approx I_{\mathrm{L}}$。
-\reviewnote{“$\Delta i_{\mathrm{L}}>I_{\mathrm{L}}$”是沿用 CCM 解判断进入 DCM 的条件。
-  进入 DCM 后，应重新计算实际电流波形和平均值，不能继续直接套用 CCM 的对称纹波关系。}
-
-\exampletitle[exa0402]{Buck 变换器的 DCM 分析}
-
-从波形图可知，有 $D_1$、$D_2$、$D_3$ 三个时间段，电路有三种状态，故共有六个状态方程。
-各时间段占一个开关周期的比例满足 $D_1+D_2+D_3=1$，其中 $D_1=D$。
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notescircuit}[scale=0.85]
-      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2)
-      to[L,l=$L$,i>^=$i_{\mathrm{L}}(t)$,name=ind] (3,2) -- (4.1,2);
-      \draw (3,2) to[C,l_=$C$] (3,0);
-      \draw (4.1,2) to[european resistor,l_=$R$] (4.1,0) -- (0,0);
-      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-      \node[right] at (4.1,1) {$v_{\mathrm{o}}(t)$};
-      \node[right] at (4.1,2) {$+$};\node[right] at (4.1,0) {$-$};
-      \node[left=1pt] at (0,1.35) {$+$};\node[left=1pt] at (0,0.65) {$-$};
-      \draw[-{Latex[length=1.5mm]}] (3,1.95)--(3,1.55) node[right] {$i_{\mathrm{C}}(t)$};
-    \end{notescircuit}
-    \caption{状态 1：$D_1T_{\mathrm{s}}$}
-    \label{pic0404a}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notescircuit}[scale=0.85]
-      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2) -- (0.4,2);
-      \draw (0.9,0) -- (0.9,2) to[L,l=$L$,i>^=$i_{\mathrm{L}}(t)$,name=ind] (3,2) -- (4.1,2);
-      \draw (3,2) to[C,l_=$C$] (3,0);
-      \draw (4.1,2) to[european resistor,l_=$R$] (4.1,0) -- (0,0);
-      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-      \node[right] at (4.1,1) {$v_{\mathrm{o}}(t)$};
-      \node[right] at (4.1,2) {$+$};\node[right] at (4.1,0) {$-$};
-      \node[left=1pt] at (0,1.35) {$+$};\node[left=1pt] at (0,0.65) {$-$};
-      \draw[-{Latex[length=1.5mm]}] (3,1.95)--(3,1.55) node[right] {$i_{\mathrm{C}}(t)$};
-    \end{notescircuit}
-    \caption{状态 2：$D_2T_{\mathrm{s}}$}
-    \label{pic0404b}
-  \end{subfigure}
-  \par\medskip
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notescircuit}[scale=0.85]
-      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2) -- (0.4,2);
-      \draw (0.9,2) to[L,l=$L$,i>^=$i_{\mathrm{L}}(t)$,name=ind] (3,2) -- (4.1,2);
-      \draw (3,2) to[C,l_=$C$] (3,0);
-      \draw (4.1,2) to[european resistor,l_=$R$] (4.1,0) -- (0,0);
-      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-      \node[right] at (4.1,1) {$v_{\mathrm{o}}(t)$};
-      \node[right] at (4.1,2) {$+$};\node[right] at (4.1,0) {$-$};
-      \node[left=1pt] at (0,1.35) {$+$};\node[left=1pt] at (0,0.65) {$-$};
-      \draw[-{Latex[length=1.5mm]}] (3,1.95)--(3,1.55) node[right] {$i_{\mathrm{C}}(t)$};
-    \end{notescircuit}
-    \caption{状态 3：$D_3T_{\mathrm{s}}$}
-    \label{pic0404c}
-  \end{subfigure}
-  \caption{Buck 变换器在 DCM 下的三个等效电路}
-  \label{pic0404}
-\end{figure}
-
-\examplesubheading{状态方程}
-
-在 $D_1T_{\mathrm{s}}$ 时间段，
-\begin{equation}
-  \begin{cases}
-    v_{\mathrm{L}}(t)=v_{\mathrm{in}}(t)-v_{\mathrm{o}}(t)\approx V_{\mathrm{in}}-V_{\mathrm{o}}, \\
-    i_{\mathrm{C}}(t)=i_{\mathrm{L}}(t)-\dfrac{v_{\mathrm{o}}(t)}{R}
-    \approx i_{\mathrm{L}}(t)-\dfrac{V_{\mathrm{o}}}{R}.
-  \end{cases}
-  \label{equ0408}
-\end{equation}
-其中 $i_{\mathrm{L}}(t)$ 保留瞬时值，不作小纹波替换。
-在 $D_2T_{\mathrm{s}}$ 时间段，
-\begin{equation}
-  \begin{cases}
-    v_{\mathrm{L}}(t)=-v_{\mathrm{o}}(t)\approx-V_{\mathrm{o}}, \\
-    i_{\mathrm{C}}(t)=i_{\mathrm{L}}(t)-\dfrac{v_{\mathrm{o}}(t)}{R}
-    \approx i_{\mathrm{L}}(t)-\dfrac{V_{\mathrm{o}}}{R}.
-  \end{cases}
-  \label{equ0409}
-\end{equation}
-在 $D_3T_{\mathrm{s}}$ 时间段，$i_{\mathrm{L}}(t)=0$，且
-\begin{equation}
-  \begin{cases}
-    v_{\mathrm{L}}(t)=0, \\
-    i_{\mathrm{C}}(t)=-\dfrac{v_{\mathrm{o}}(t)}{R}\approx-\dfrac{V_{\mathrm{o}}}{R}.
-  \end{cases}
-  \label{equ0410}
-\end{equation}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{notesplot}[x=1cm,y=0.9cm]
-    \foreach \x in {0.6,3.0,5.4,7.0} {\draw[guide] (\x,0)--(\x,6.0);}
-    \draw[axis] (0,4.1)--(8.2,4.1) node[right] {$t$};
-    \draw[axis] (0,2.8)--(0,6.15) node[left] {$v_{\mathrm{L}}(t)$};
-    \draw[waveform] (0,4.1)--(0.6,4.1)--(0.6,5.1)--(3,5.1)--(3,3.1)--(5.4,3.1)--(5.4,4.1)--(7,4.1)--(7,5.1)--(8,5.1);
-    \node[above] at (1.8,5.1) {$V_{\mathrm{in}}-V_{\mathrm{o}}$};
-    \node[below] at (4.2,3.1) {$-V_{\mathrm{o}}$};\node[left] at (0,4.1) {$0$};
-    \draw[axis] (0,0)--(8.2,0) node[right] {$t$};
-    \draw[axis] (0,0)--(0,2.55) node[left] {$i_{\mathrm{L}}(t)$};
-    \draw[waveform] (0,0)--(0.6,0)--(3,2.1)--(5.4,0)--(7,0)--(8,0.875);
-    \draw[guide] (0,0.7875)--(7,0.7875) node[right] {$I_{\mathrm{L}}$};
-    \node[above] at (3,2.1) {$\Delta i_{\mathrm{pp}}$};
-    \node[left] at (1.9,1.25) {$\dfrac{V_{\mathrm{in}}-V_{\mathrm{o}}}{L}$};
-    \node[right] at (4.1,1.3) {$-\dfrac{V_{\mathrm{o}}}{L}$};
-    \foreach \x/\lab in {0.6/0,3/{D_1T_{\mathrm{s}}},5.4/{(D_1+D_2)T_{\mathrm{s}}},7/{T_{\mathrm{s}}}} {\node[below] at (\x,0) {$\lab$};}
-    \foreach \a/\b/\lab/\n in {0.6/3/{D_1T_{\mathrm{s}}}/1,3/5.4/{D_2T_{\mathrm{s}}}/2,5.4/7/{D_3T_{\mathrm{s}}}/3} {
-    \draw[measure] (\a,-0.65)--(\b,-0.65) node[midway,below] {$\lab$};
-    \node at ({(\a+\b)/2},-1.3) {$(\n)$};
-    }
-  \end{notesplot}
-  \caption{Buck 变换器在 DCM 下的电感电压与电流}
-  \label{pic0405}
-\end{figure}
-
-\examplesubheading{伏秒平衡与电荷平衡}
-
-由电感伏秒平衡，
-\begin{align}
-  \langle v_{\mathrm{L}}(t)\rangle
-                                  & =D_1(V_{\mathrm{in}}-V_{\mathrm{o}})+D_2(-V_{\mathrm{o}})+D_3(0)=0,
-  \label{equ0411}                                                                                       \\
-  \Rightarrow\quad V_{\mathrm{o}} & =V_{\mathrm{in}}\frac{D_1}{D_1+D_2}.
-  \label{equ0412}
-\end{align}
-那么，$D_2$ 是多少？由电容电荷平衡，
-\begin{equation}
-  i_{\mathrm{L}}(t)=i_{\mathrm{C}}(t)+\frac{V_{\mathrm{o}}}{R},\quad
-  \langle i_{\mathrm{C}}\rangle=0
-  \quad\Rightarrow\quad\langle i_{\mathrm{L}}\rangle=\frac{V_{\mathrm{o}}}{R}.
-  \label{equ0413}
-\end{equation}
-又有三角形电流波形的高度
-\begin{equation}
-  i_{\mathrm{L}}(D_1T_{\mathrm{s}})=\Delta i_{\mathrm{pp}}
-  =\frac{V_{\mathrm{in}}-V_{\mathrm{o}}}{L}D_1T_{\mathrm{s}}.
-  \label{equ0414}
-\end{equation}
-利用三角形面积，
-\begin{align}
-  \langle i_{\mathrm{L}}\rangle
-   & =\frac{1}{T_{\mathrm{s}}}\frac{1}{2}\Delta i_{\mathrm{pp}}(D_1+D_2)T_{\mathrm{s}}\notag \\
-   & =\frac{1}{T_{\mathrm{s}}}\frac{1}{2}
-  \frac{V_{\mathrm{in}}-V_{\mathrm{o}}}{L}D_1T_{\mathrm{s}}(D_1+D_2)T_{\mathrm{s}},
-  \label{equ0415}                                                                            \\
-  \Rightarrow\quad\frac{V_{\mathrm{o}}}{R}
-   & =\frac{D_1T_{\mathrm{s}}}{2L}(D_1+D_2)(V_{\mathrm{in}}-V_{\mathrm{o}}).
-  \label{equ0416}
-\end{align}
-
-\examplesubheading{变换比}
-
-联立
-\begin{equation}
-  \begin{cases}
-    V_{\mathrm{o}}=V_{\mathrm{in}}\dfrac{D_1}{D_1+D_2}, \\
-    \dfrac{V_{\mathrm{o}}}{R}=\dfrac{D_1T_{\mathrm{s}}}{2L}(D_1+D_2)(V_{\mathrm{in}}-V_{\mathrm{o}}),
-  \end{cases}
-  \label{equ0417}
-\end{equation}
-得
-\begin{equation}
-  M(D_1,K)=\frac{V_{\mathrm{o}}}{V_{\mathrm{in}}}
-  =\frac{2}{1+\sqrt{1+4K/D_1^2}},\quad
-  K=\frac{2L}{RT_{\mathrm{s}}}<K_{\mathrm{crit}}.
-  \label{equ0418}
-\end{equation}
-令 $D_1=D$，合并 CCM 与 DCM 的结果，
-\begin{equation}
-  M(D,K)=
-  \begin{cases}
-    D,                            & K\ge K_{\mathrm{crit}}, \\[3pt]
-    \dfrac{2}{1+\sqrt{1+4K/D^2}}, & K<K_{\mathrm{crit}}.
-  \end{cases}
-  \label{equ0419}
-\end{equation}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{notesplot}[x=8cm,y=5cm]
-    \draw[axis] (0,0)--(1.1,0) node[right] {$D$};
-    \draw[axis] (0,0)--(0,1.1) node[left] {$M(D,K)$};
-    \foreach \x in {0.2,0.4,0.6,0.8,1} {\draw (\x,0)--(\x,0.015);\node[below] at (\x,0) {$\x$};}
-    \foreach \y in {0.2,0.4,0.6,0.8,1} {\draw (0,\y)--(0.01,\y);\node[left] at (0,\y) {$\y$};}
-    \node[below left] at (0,0) {$0$};
-    \draw[waveform] (0,0)--(1,1);
-    \foreach \k/\sty in {0.01/solid,0.1/dashed,0.5/densely dotted} {
-        \pgfmathsetmacro{\boundary}{1-\k}
-        \draw[waveform,\sty] plot[domain=0:\boundary,samples=90,variable=\d]
-        (\d,{2*\d/(\d+sqrt(\d*\d+4*\k))});
-      }
-    \node[above,rotate=24] at (0.23,0.88) {$K=0.01$};
-    \node[above,rotate=35] at (0.40,0.69) {$K=0.1$};
-    \node[above,rotate=32] at (0.24,0.32) {$K=0.5$};
-    \node[below right] at (0.72,0.7) {CCM};
-    \node[right] at (0.33,0.21) {$K\ge1$};
-    \draw[guide,-{Latex[length=1.7mm]}] (0.92,0.6)--(0.03,0.6);
-    \node[below,align=center] at (0.77,0.59) {恒压输出\\负载减轻};
-  \end{notesplot}
-  \caption{Buck 变换器在不同负载下的变换比}
-  \label{pic0406}
-\end{figure}
-
-为了增加 $D$ 的控制力，并使系统对 $D$ 保持合理的敏感性，应使系统尽量工作在 CCM、轻载下。
-\reviewnote{手写末句识别为“CCM、轻载下”，其中连接字有涂改。“轻载”通常会促使此类
-  单向电流 Buck 进入 DCM，与本句前半的要求不一致；建议核对是否原意为“CCM、较重载下”。}
-
-\exampletitle[exa0403]{Boost 变换器的 DCM 分析}
-
-\examplesubheading{连续导通模式与边界}
-
-CCM 分析得
-\begin{equation}
-  I_{\mathrm{L}}=\frac{V_{\mathrm{in}}}{D'^2R},\quad
-  \Delta i_{\mathrm{L,pk}}=\frac{V_{\mathrm{in}}}{2L}DT_{\mathrm{s}}.
-  \label{equ0420}
-\end{equation}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{subfigure}[c]{0.49\textwidth}
-    \centering
-    \begin{notescircuit}[scale=0.83]
-      \ctikzset{tripoles/nigfete/base width=0.32,tripoles/nigfete/gate width=0.40}
-      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2.3)
-      to[L,l=$L$,i>^=$i_{\mathrm{L}}(t)$,name=ind] (2.4,2.3)
-      to[D-,l=$\mathrm{D}_1$] (4.2,2.3) -- (5.3,2.3);
-      \node[nigfete,nogate,anchor=center] (q) at (2.4,1.15) {};
-      \draw (q.D)--(2.4,2.3);\draw (q.S)--(2.4,0);
-      \draw (q.inner down -| q.nogate)--++(-0.22,0);
-      \node[left=7pt] at (q.center) {$\mathrm{Q}_1$};
-      \draw (4.2,2.3) to[C,l_=$C$] (4.2,0);
-      \draw (5.3,2.3) to[european resistor,l_=$R$] (5.3,0)--(0,0);
-      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-      \node[right] at (5.3,2.3) {$+$};\node[right] at (5.3,0) {$-$};
-      \node[right] at (5.3,1.15) {$v_{\mathrm{o}}(t)$};
-      \node[left=1pt] at (0,1.5) {$+$};\node[left=1pt] at (0,0.8) {$-$};
-      \draw[-{Latex[length=1.5mm]}] (3.9,2.3)--(4.2,2.3) node[midway,above] {$i_{\mathrm{D}}(t)$};
-      \draw[-{Latex[length=1.5mm]}] (4.2,2.2)--(4.2,1.8) node[right] {$i_{\mathrm{C}}(t)$};
-      \foreach \x in {2.4,4.2} {\node[circ] at (\x,0) {};\node[circ] at (\x,2.3) {};}
-    \end{notescircuit}
-    \caption{Boost 电路}
-    \label{pic0407a}
-  \end{subfigure}\hfill
-  \begin{subfigure}[c]{0.49\textwidth}
-    \centering
-    \begin{notesplot}[x=0.9cm,y=0.9cm]
-      \draw[axis] (0,0)--(5.8,0) node[right] {$t$};
-      \draw[axis] (0,0)--(0,3.2) node[left] {$i_{\mathrm{L}}(t)$};
-      \draw[guide] (0,1.65)--(5.2,1.65) node[right] {$I_{\mathrm{L}}$};
-      \draw[guide] (2.1,0)--(2.1,2.2)--(5.2,2.2);
-      \draw[guide] (5,0)--(5,1.1);
-      \draw[waveform] (0,1.1)--(2.1,2.2)--(5,1.1)--(5.5,1.36);
-      \draw[measure] (5.2,1.65)--(5.2,2.2) node[midway,right] {$\Delta i_{\mathrm{L}}$};
-      \node[above] at (2.1,2.2) {$i_{\mathrm{L}}(DT_{\mathrm{s}})$};
-      \node at (1.05,0.9) {$\dfrac{V_{\mathrm{in}}}{L}$};
-      \node at (3.8,0.9) {$\dfrac{V_{\mathrm{in}}-V_{\mathrm{o}}}{L}$};
-      \node[below left] at (0,0) {$0$};
-      \node[below] at (2.1,0) {$DT_{\mathrm{s}}$};\node[below] at (5,0) {$T_{\mathrm{s}}$};
-    \end{notesplot}
-    \caption{CCM 电感电流}
-    \label{pic0407b}
-  \end{subfigure}
-  \caption{Boost 变换器及其连续导通电流}
-  \label{pic0407}
-\end{figure}
-
-令
-\begin{equation}
-  K=\frac{2L}{RT_{\mathrm{s}}},\quad K_{\mathrm{crit}}(D)=DD'^2.
-  \label{equ0421}
-\end{equation}
-当
-\begin{equation}
-  \frac{V_{\mathrm{in}}}{D'^2R}>\frac{V_{\mathrm{in}}}{2L}DT_{\mathrm{s}}
-  \quad\Rightarrow\quad K>K_{\mathrm{crit}}
-  \label{equ0422}
-\end{equation}
-时为 CCM，反之为 DCM；相等时为两种模式的边界。
-可知，$D=1/3$ 时，
-\begin{equation}
-  K_{\mathrm{crit}}\!\left(\frac13\right)=\frac{7}{24}\quad\text{为最大值}.
-  \label{equ0423}
-\end{equation}
-\reviewnote{手写分数暂识别为 $7/24$，字形需确认。由 $K_{\mathrm{crit}}=D(1-D)^2$
-  直接代入 $D=1/3$ 得 $4/27$，截图 6、7 也对应 $4/27$。
-  式 \eqref{equ0423} 暂保留手写识别结果，下图按函数本身绘制。}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notesplot}[x=4.8cm,y=22cm]
-      \draw[axis] (0,0)--(1.08,0) node[right] {$D$};
-      \draw[axis] (0,0)--(0,0.175) node[left] {$K_{\mathrm{crit}}(D)$};
-      \draw[waveform] plot[domain=0:1,samples=100,variable=\d] (\d,{\d*(1-\d)^2});
-      \draw[guide] (0.333333,0)--(0.333333,{4/27})--(0.75,{4/27});
-      \node[above right] at (0.36,{4/27}) {$\dfrac4{27}$};
-      \node[below left] at (0,0) {$0$};
-      \node[below] at (0.333333,0) {$\dfrac13$};\node[below] at (1,0) {$1$};
-      \foreach \y in {0.05,0.10,0.15} {\draw (0,\y)--(0.015,\y);\node[left] at (0,\y) {$\y$};}
-    \end{notesplot}
-    \caption{临界函数及其最大值}
-    \label{pic0408a}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notesplot}[x=4.8cm,y=22cm]
-      \draw[axis] (0,0)--(1.08,0) node[right] {$D$};
-      \draw[axis] (0,0)--(0,0.175) node[left] {$K$};
-      \draw[waveform] plot[domain=0:1,samples=100,variable=\d] (\d,{\d*(1-\d)^2});
-      \foreach \y/\lab in {0.05/{K_1},0.09/K,0.16/{K_2}} {
-      \draw[guide] (0,\y)--(1.03,\y) node[right] {$\lab$};
-      }
-      \foreach \x in {0.1148778,0.6185552} {\draw[guide] (\x,0)--(\x,0.17);}
-      \node[rotate=90] at (0.055,0.12) {CCM};
-      \node at (0.36,0.12) {DCM};\node at (0.80,0.12) {CCM};
-      \node[below left] at (0,0) {$0$};\node[below] at (1,0) {$1$};
-      \draw[axis] (0.94,0.105)--(0.94,0.145) node[midway,left] {$R\downarrow$};
-      \draw[axis] (0.94,0.08)--(0.94,0.055) node[midway,left] {$R\uparrow$};
-    \end{notesplot}
-    \caption{改变负载电阻后的工作区间}
-    \label{pic0408b}
-  \end{subfigure}
-  \caption{Boost 变换器的临界条件与负载影响}
-  \label{pic0408}
-\end{figure}
-
-\examplesubheading{三个状态的方程}
-
-同样有三个状态，共六个状态方程。
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notescircuit}[scale=0.85]
-      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2) to[L,l=$L$,i>^=$i_{\mathrm{L}}(t)$,name=ind] (2.1,2)--(2.1,0);
-      \draw (3,0) to[C,l=$C$] (3,2)--(4.1,2) to[european resistor,l_=$R$] (4.1,0)--(0,0);
-      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-      \node[right] at (4.1,1) {$v_{\mathrm{o}}(t)$};
-      \node[right] at (4.1,2) {$+$};\node[right] at (4.1,0) {$-$};
-      \node[left=1pt] at (0,1.35) {$+$};\node[left=1pt] at (0,0.65) {$-$};
-      \draw[-{Latex[length=1.5mm]}] (3,1.95)--(3,1.55) node[right] {$i_{\mathrm{C}}(t)$};
-    \end{notescircuit}
-    \caption{状态 1：$D_1T_{\mathrm{s}}$}
-    \label{pic0409a}
-  \end{subfigure}\hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notescircuit}[scale=0.85]
-      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2) to[L,l=$L$,i>^=$i_{\mathrm{L}}(t)$,name=ind] (3,2)--(4.1,2);
-      \draw (3,2) to[C,l_=$C$] (3,0);
-      \draw (4.1,2) to[european resistor,l_=$R$] (4.1,0)--(0,0);
-      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-      \node[right] at (4.1,1) {$v_{\mathrm{o}}(t)$};
-      \node[right] at (4.1,2) {$+$};\node[right] at (4.1,0) {$-$};
-      \node[left=1pt] at (0,1.35) {$+$};\node[left=1pt] at (0,0.65) {$-$};
-      \draw[-{Latex[length=1.5mm]}] (3,1.95)--(3,1.55) node[right] {$i_{\mathrm{C}}(t)$};
-    \end{notescircuit}
-    \caption{状态 2：$D_2T_{\mathrm{s}}$}
-    \label{pic0409b}
-  \end{subfigure}
-  \par\medskip
-  \begin{subfigure}[t]{0.48\textwidth}
-    \centering
-    \begin{notescircuit}[scale=0.85]
-      \draw (0,0) to[V,l_=$V_{\mathrm{in}}$] (0,2) to[L,l=$L$,i>^=$i_{\mathrm{L}}(t)$,name=ind] (2.1,2);
-      \draw (3,0) to[C,l=$C$] (3,2)--(4.1,2) to[european resistor,l_=$R$] (4.1,0)--(0,0);
-      \node[below=4pt] at (ind.center) {$+\;v_{\mathrm{L}}(t)\;-$};
-      \node[right] at (4.1,1) {$v_{\mathrm{o}}(t)$};
-      \node[right] at (4.1,2) {$+$};\node[right] at (4.1,0) {$-$};
-      \node[left=1pt] at (0,1.35) {$+$};\node[left=1pt] at (0,0.65) {$-$};
-      \draw[-{Latex[length=1.5mm]}] (3,1.95)--(3,1.55) node[right] {$i_{\mathrm{C}}(t)$};
-    \end{notescircuit}
-    \caption{状态 3：$D_3T_{\mathrm{s}}$}
-    \label{pic0409c}
-  \end{subfigure}
-  \caption{Boost 变换器在 DCM 下的三个等效电路}
-  \label{pic0409}
-\end{figure}
-
-在 $D_1T_{\mathrm{s}}$ 时间段，
-\begin{equation}
-  \begin{cases}
-    v_{\mathrm{L}}(t)=V_{\mathrm{in}}, \\
-    i_{\mathrm{C}}(t)=-\dfrac{v_{\mathrm{o}}(t)}{R}\approx-\dfrac{V_{\mathrm{o}}}{R}.
-  \end{cases}
-  \label{equ0424}
-\end{equation}
-在 $D_2T_{\mathrm{s}}$ 时间段，
-\begin{equation}
-  \begin{cases}
-    v_{\mathrm{L}}(t)=V_{\mathrm{in}}-v_{\mathrm{o}}(t)\approx V_{\mathrm{in}}-V_{\mathrm{o}}, \\
-    i_{\mathrm{C}}(t)=i_{\mathrm{L}}(t)-\dfrac{v_{\mathrm{o}}(t)}{R}
-    \approx i_{\mathrm{L}}(t)-\dfrac{V_{\mathrm{o}}}{R}.
-  \end{cases}
-  \label{equ0425}
-\end{equation}
-在 $D_3T_{\mathrm{s}}$ 时间段，$i_{\mathrm{L}}(t)=0$，且
-\begin{equation}
-  \begin{cases}
-    v_{\mathrm{L}}(t)=0, \\
-    i_{\mathrm{C}}(t)=-\dfrac{v_{\mathrm{o}}(t)}{R}\approx-\dfrac{V_{\mathrm{o}}}{R}.
-  \end{cases}
-  \label{equ0426}
-\end{equation}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{notesplot}[x=1cm,y=0.85cm]
-    \foreach \x in {0.6,3.0,5.0,6.8} {\draw[guide] (\x,0)--(\x,8.4);}
-    \draw[axis] (0,6.7)--(8.1,6.7) node[right] {$t$};
-    \draw[axis] (0,5.4)--(0,8.6) node[left] {$v_{\mathrm{L}}(t)$};
-    \draw[waveform] (0,6.7)--(0.6,6.7)--(0.6,{6.7+5/6})--(3,{6.7+5/6})--(3,5.7)--(5,5.7)--(5,6.7)--(6.8,6.7)--(6.8,{6.7+5/6})--(7.8,{6.7+5/6});
-    \node[above] at (1.8,{6.7+5/6}) {$V_{\mathrm{in}}$};
-    \node[below] at (4,5.7) {$V_{\mathrm{in}}-V_{\mathrm{o}}$};\node[left] at (0,6.7) {$0$};
-    \draw[axis] (0,3.0)--(8.1,3.0) node[right] {$t$};
-    \draw[axis] (0,3.0)--(0,5.3) node[left] {$i_{\mathrm{L}}(t)$};
-    \draw[waveform] (0,3)--(0.6,3)--(3,5)--(5,3)--(6.8,3)--(7.8,3.8333);
-    \node[above] at (3,5) {$i_{\mathrm{pk}}$};
-    \node[left] at (1.8,4.2) {$\dfrac{V_{\mathrm{in}}}{L}$};
-    \node[right] at (4.1,4.3) {$\dfrac{V_{\mathrm{in}}-V_{\mathrm{o}}}{L}$};
-    \node[left] at (0,3) {$0$};
-    \draw[axis] (0,0)--(8.1,0) node[right] {$t$};
-    \draw[axis] (0,0)--(0,2.4) node[left] {$i_{\mathrm{D}}(t)$};
-    \draw[waveform] (0,0)--(3,0)--(3,2)--(5,0)--(7.8,0);
-    \draw[guide] (0,0.32258)--(6.8,0.32258) node[right] {$\langle i_{\mathrm{D}}\rangle$};
-    \node[above] at (3,2) {$i_{\mathrm{pk}}$};
-    \node[right] at (4.1,1.3) {$\dfrac{V_{\mathrm{in}}-V_{\mathrm{o}}}{L}$};
-    \foreach \x/\lab in {0.6/0,3/{D_1T_{\mathrm{s}}},5/{(D_1+D_2)T_{\mathrm{s}}},6.8/{T_{\mathrm{s}}}} {\node[below] at (\x,0) {$\lab$};}
-    \foreach \a/\b/\lab/\n in {0.6/3/{D_1T_{\mathrm{s}}}/1,3/5/{D_2T_{\mathrm{s}}}/2,5/6.8/{D_3T_{\mathrm{s}}}/3} {
-    \draw[measure] (\a,-0.65)--(\b,-0.65) node[midway,below] {$\lab$};
-    \node at ({(\a+\b)/2},-1.3) {$(\n)$};
-    }
-  \end{notesplot}
-  \caption{Boost 变换器在 DCM 下的电感电压、电感电流与二极管电流}
-  \label{pic0410}
-\end{figure}
-
-\examplesubheading{伏秒平衡与电荷平衡}
-
-由伏秒平衡，
-\begin{align}
-  D_1V_{\mathrm{in}}+D_2(V_{\mathrm{in}}-V_{\mathrm{o}})+D_3(0) & =0,
-  \label{equ0427}                                                                                      \\
-  \Rightarrow\quad V_{\mathrm{o}}                               & =\frac{D_1+D_2}{D_2}V_{\mathrm{in}}.
-  \label{equ0428}
-\end{align}
-电感电流的峰值为
-\begin{equation}
-  i_{\mathrm{pk}}=\frac{V_{\mathrm{in}}}{L}D_1T_{\mathrm{s}}.
-  \label{equ0429}
-\end{equation}
-由图 \ref{pic0410} 的二极管电流波形，利用三角形面积，
-\begin{align}
-  \langle i_{\mathrm{D}}\rangle
-   & =\frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}i_{\mathrm{D}}(t)\,\mathrm{d}t,
-  \label{equ0430}                                                                    \\
-  \int_0^{T_{\mathrm{s}}}i_{\mathrm{D}}(t)\,\mathrm{d}t
-   & =\frac12i_{\mathrm{pk}}D_2T_{\mathrm{s}},\label{equ0431}                        \\
-  \langle i_{\mathrm{D}}\rangle
-   & =\frac{1}{T_{\mathrm{s}}}\left(\frac12i_{\mathrm{pk}}D_2T_{\mathrm{s}}\right)
-  =\frac{V_{\mathrm{in}}D_1D_2T_{\mathrm{s}}}{2L}
-  =\frac{V_{\mathrm{o}}}{R}.\label{equ0432}
-\end{align}
-于是，联立伏秒平衡与电荷平衡方程，
-\begin{equation}
-  \begin{cases}
-    V_{\mathrm{o}}=\dfrac{D_1+D_2}{D_2}V_{\mathrm{in}}, \\
-    \dfrac{V_{\mathrm{in}}D_1D_2T_{\mathrm{s}}}{2L}=\dfrac{V_{\mathrm{o}}}{R}.
-  \end{cases}
-  \label{equ0433}
-\end{equation}
-
-\examplesubheading{变换比}
-
-首先，
-\begin{equation}
-  D_2=D_1\frac{V_{\mathrm{in}}}{V_{\mathrm{o}}-V_{\mathrm{in}}}.
-  \label{equ0434}
-\end{equation}
-代入电荷平衡式，
-\begin{equation}
-  V_{\mathrm{o}}^2-V_{\mathrm{o}}V_{\mathrm{in}}-\frac{V_{\mathrm{in}}^2D_1^2}{K}=0,
-  \label{equ0435}
-\end{equation}
-得
-\begin{equation}
-  \frac{V_{\mathrm{o}}}{V_{\mathrm{in}}}=M(D_1,K)
-  =\frac{1+\sqrt{1+4D_1^2/K}}{2},\quad
-  K=\frac{2L}{RT_{\mathrm{s}}}<K_{\mathrm{crit}}(D).
-  \label{equ0436}
-\end{equation}
-令 $D_1=D$，
-\begin{equation}
-  M(D,K)=
-  \begin{cases}
-    \dfrac{1}{1-D},               & K>K_{\mathrm{crit}}, \\[4pt]
-    \dfrac{1+\sqrt{1+4D^2/K}}{2}, & K<K_{\mathrm{crit}}.
-  \end{cases}
-  \label{equ0437}
-\end{equation}
-在 DCM 下，手写近似式为
-\begin{equation}
-  M\approx\frac12+\frac{D}{K}.
-  \label{equ0438}
-\end{equation}
-\reviewnote{手写分母识别为 $K$。由式 \eqref{equ0436}，当 $4D^2/K\gg1$ 时应有
-  $M\approx1/2+D/\sqrt K$，与截图 10 一致；原式疑漏写根号。
-  式 \eqref{equ0437} 在临界点两侧取值相同，可将等号并入任一分支。}
-
-\begin{figure}[!htbp]
-  \centering
-  \begin{notesplot}[x=8cm,y=1.05cm]
-    \draw[axis] (0,0)--(1.06,0) node[right] {$D$};
-    \draw[axis] (0,0)--(0,5.5) node[left] {$M(D,K)$};
-    \foreach \x in {0.25,0.5,0.75,1} {\draw (\x,0)--(\x,0.08);\node[below] at (\x,0) {$\x$};}
-    \foreach \y in {1,2,3,4,5} {\draw (0,\y)--(0.012,\y);\node[left] at (0,\y) {$\y$};}
-    \node[below left] at (0,0) {$0$};
-    \draw[waveform] plot[domain=0:0.8,samples=100,variable=\d] (\d,{1/(1-\d)});
-    \begin{scope}
-      \clip (0,0) rectangle (1,5.05);
-      \foreach \k/\sty in {0.01/solid,0.05/dashed,0.1/densely dotted} {
-          \draw[waveform,\sty] plot[domain=0:0.95,samples=180,variable=\d]
-          (\d,{\k<\d*(1-\d)^2 ? (1+sqrt(1+4*\d*\d/\k))/2 : 1/(1-\d)});
-        }
-    \end{scope}
-    \node[above,rotate=64] at (0.22,3.65) {$K=0.01$};
-    \node[above,rotate=40] at (0.53,2.95) {$K=0.05$};
-    \node[above,rotate=34] at (0.43,1.99) {$K=0.1$};
-    \node[right] at (0.80,4.75) {CCM};\node at (0.32,5.25) {DCM};
-    \node[right] at (0.25,0.78) {$K\ge4/27$};
-    \draw[guide,-{Latex[length=1.7mm]}] (0.92,2.5)--(0.02,2.5);
-    \node[below,align=center] at (0.84,2.45) {恒压输出\\负载减轻};
-  \end{notesplot}
-  \caption{Boost 变换器在不同负载下的变换比}
-  \label{pic0411}
-\end{figure}
-
-\begin{table}[!htbp]
-  \centering
-  \caption{基本变换器的 CCM 与 DCM 特性}
-  \label{tab0402}
-  \begingroup
-  \small
-  \renewcommand{\arraystretch}{2.1}
-  \setlength{\tabcolsep}{5pt}
-  \begin{tabular}{ccccc}
-    \toprule
-    \rowcolor{gray!15}
-    变换器         & $K_{\mathrm{crit}}(D)$ & DCM：$M(D,K)$                   & DCM：$D_2(D,K)$     & CCM：$M(D)$      \\
-    \midrule
-    Buck        & $1-D$                  & $\dfrac{2}{1+\sqrt{1+4K/D^2}}$ & $\dfrac KD M(D,K)$ & $D$             \\
-    Boost       & $D(1-D)^2$             & $\dfrac{1+\sqrt{1+4D^2/K}}{2}$ & $\dfrac KD M(D,K)$ & $\dfrac1{1-D}$  \\
-    Buck--Boost & $(1-D)^2$              & $-\dfrac D{\sqrt K}$           & $\sqrt K$          & $-\dfrac1{1-D}$ \\
-    \bottomrule
-  \end{tabular}
-  \endgroup
-\end{table}
-其中 $K=2L/(RT_{\mathrm{s}})$，当 $K<K_{\mathrm{crit}}$ 时进入 DCM。
-\reviewnote{表 \ref{tab0402} 保留截图 11 的原始内容。其中 Buck--Boost 的 CCM
-  变换比写为 $-1/(1-D)$，与第一章结果不符，疑漏写分子 $D$，建议改为 $-D/(1-D)$。}
+\input{chapters/chapter_ch04}
 
 \newcommand{\notescoreoutline}[1]{%
   \pgfmathsetmacro{\coregapbottom}{2-#1/2}
@@ -1203,9 +462,7 @@ CCM 分析得
   \label{equ0506}
 \end{equation}
 楞次定律：自抵消。
-\reviewnote{式 \eqref{equ0506} 按手写保留正号，表示选定端口参考方向下的单匝绕组电压。
-  若写沿指定环路方向的感应电动势，需同时核对法拉第定律的负号及磁通参考方向；
-  “自抵消”宜理解为阻碍磁通的变化，而非总是抵消原磁通。}
+\reviewnote{式 \eqref{equ0506} 按手写保留正号，表示选定端口参考方向下的单匝绕组电压。若写沿指定环路方向的感应电动势，需同时核对法拉第定律的负号及磁通参考方向；“自抵消”宜理解为阻碍磁通的变化，而非总是抵消原磁通。}
 
 安培定律为
 \begin{equation}
@@ -1213,11 +470,9 @@ CCM 分析得
   \label{equ0507}
 \end{equation}
 闭合路径所包围的总电流，等于磁场强度沿该闭合路径的线积分。
-\reviewnote{手写说明中“对闭合曲线作线积分”的字迹有涂改，此处按该含义衔接。
-  式 \eqref{equ0507} 对应忽略位移电流的磁准静态模型；电流求和应计入参考方向。}
+\reviewnote{手写说明中“对闭合曲线作线积分”的字迹有涂改，此处按该含义衔接。式 \eqref{equ0507} 对应忽略位移电流的磁准静态模型；电流求和应计入参考方向。}
 
-以磁芯为例，导线中的电流 $i(t)$ 穿过磁芯窗口；图中的路径沿磁通方向绕磁芯内部一周。
-磁场强度均匀时，
+以磁芯为例，导线中的电流 $i(t)$ 穿过磁芯窗口；图中的路径沿磁通方向绕磁芯内部一周。磁场强度均匀时，
 \begin{equation}
   F(t)=H(t)l_{\mathrm{m}}=i(t).
   \label{equ0508}
@@ -1243,10 +498,8 @@ CCM 分析得
   B=\mu_0H,\quad \mu_0=4\pi\times10^{-7}\,\mathrm{H/m}.
   \label{equ0509}
 \end{equation}
-其中 $\mathrm{H}$ 为亨利。磁芯材料中，$B=\mu H$，$\mu>\mu_0$；
-磁芯具有非线性、迟滞性与饱和性，其变化可用磁滞回线表示。
-\reviewnote{“$B=\mu H$”与非线性磁滞回线并列时，$\mu$ 不能始终视为一个固定常数。
-  后文的恒定 $\mu$ 是未饱和区的简化模型。}
+其中 $\mathrm{H}$ 为亨利。磁芯材料中，$B=\mu H$，$\mu>\mu_0$；磁芯具有非线性、迟滞性与饱和性，其变化可用磁滞回线表示。
+\reviewnote{“$B=\mu H$”与非线性磁滞回线并列时，$\mu$ 不能始终视为一个固定常数。后文的恒定 $\mu$ 是未饱和区的简化模型。}
 
 \begin{figure}[!htbp]
   \centering
@@ -1390,9 +643,7 @@ CCM 分析得
   \label{equ0518}
 \end{equation}
 发生磁饱和。
-\reviewnote{此处保留手写表述。负向饱和时应为 $B=-B_{\mathrm{sat}}$；
-  $v\approx0$ 来自完全平坦的理想饱和段。实际饱和后的增量电感仍非零，
-  不能据此认为实际电感在外加电压下的端电压必然为零。}
+\reviewnote{此处保留手写表述。负向饱和时应为 $B=-B_{\mathrm{sat}}$；$v\approx0$ 来自完全平坦的理想饱和段。实际饱和后的增量电感仍非零，不能据此认为实际电感在外加电压下的端电压必然为零。}
 
 \section{磁路模型}
 
@@ -1473,10 +724,7 @@ CCM 分析得
   \label{equ0522}
 \end{equation}
 其中下标 $\mathrm{c}$ 表示铁芯，$\mathrm{g}$ 表示气隙。
-\reviewnote{式 \eqref{equ0522} 按手写保留中间项 $H(t)l_{\mathrm{m}}$。
-  含气隙时铁芯和气隙内的 $H$ 一般不同，建议将该项写为
-  $H_{\mathrm{c}}l_{\mathrm{c}}+H_{\mathrm{g}}l_{\mathrm{g}}$；截图 16 直接写
-  $F_{\mathrm{c}}+F_{\mathrm{g}}=ni$。}
+\reviewnote{式 \eqref{equ0522} 按手写保留中间项 $H(t)l_{\mathrm{m}}$。含气隙时铁芯和气隙内的 $H$ 一般不同，建议将该项写为 $H_{\mathrm{c}}l_{\mathrm{c}}+H_{\mathrm{g}}l_{\mathrm{g}}$；截图 16 直接写 $F_{\mathrm{c}}+F_{\mathrm{g}}=ni$。}
 
 \begin{figure}[!htbp]
   \centering
@@ -1546,10 +794,8 @@ CCM 分析得
   L=\frac{n^2}{\mathcal R_{\mathrm{c}}+\mathcal R_{\mathrm{g}}}.
   \label{equ0526}
 \end{equation}
-气隙的作用：$\mu\downarrow$，但 $I_{\mathrm{sat}}\uparrow$，
-即 $L\downarrow$，但 $I_{\mathrm{sat}}\uparrow$。
-\reviewnote{此处的“$\mu\downarrow$”宜明确为整条磁路的等效磁导率下降，
-  铁芯材料自身的磁导率并非因开气隙而直接改变。}
+气隙的作用：$\mu\downarrow$，但 $I_{\mathrm{sat}}\uparrow$，即 $L\downarrow$，但 $I_{\mathrm{sat}}\uparrow$。
+\reviewnote{此处的“$\mu\downarrow$”宜明确为整条磁路的等效磁导率下降，铁芯材料自身的磁导率并非因开气隙而直接改变。}
 由 $\Phi=BA_{\mathrm{c}}$，有
 \begin{equation}
   \Phi_{\mathrm{sat}}=B_{\mathrm{sat}}A_{\mathrm{c}},\quad
@@ -1632,9 +878,7 @@ CCM 分析得
   \label{pic0509}
 \end{figure}
 
-理想变压器中，$\mathcal R_{\mathrm{c}}\to0$，
-故 $F_{\mathrm{c}}=\Phi\mathcal R_{\mathrm{c}}\to0$，从而 $n_1i_1+n_2i_2=0$。
-又由法拉第定律，
+理想变压器中，$\mathcal R_{\mathrm{c}}\to0$，故 $F_{\mathrm{c}}=\Phi\mathcal R_{\mathrm{c}}\to0$，从而 $n_1i_1+n_2i_2=0$。又由法拉第定律，
 \begin{equation}
   v_1=n_1\frac{\mathrm{d}\Phi}{\mathrm{d}t},\quad
   v_2=n_2\frac{\mathrm{d}\Phi}{\mathrm{d}t},
@@ -1675,8 +919,7 @@ CCM 分析得
 
 \subsection{计及有限磁导率的模型}
 
-现实中 $\mu$ 不可能无穷大，因而理想条件不能满足。
-对于非零磁阻，仍有
+现实中 $\mu$ 不可能无穷大，因而理想条件不能满足。对于非零磁阻，仍有
 \begin{equation}
   \Phi\mathcal R_{\mathrm{c}}=n_1i_1+n_2i_2,\quad
   v_1=n_1\frac{\mathrm{d}\Phi(t)}{\mathrm{d}t}.
@@ -1699,8 +942,7 @@ CCM 分析得
   v_1=L_{\mathrm{mp}}\frac{\mathrm{d}i_{\mathrm{mp}}}{\mathrm{d}t}.
   \label{equ0537}
 \end{equation}
-即在理想变压器的一次侧并联了一个电感 $L_{\mathrm{mp}}$。
-理想变压器用于传能，$L_{\mathrm{mp}}$ 用于储能。
+即在理想变压器的一次侧并联了一个电感 $L_{\mathrm{mp}}$。理想变压器用于传能，$L_{\mathrm{mp}}$ 用于储能。
 
 \begin{figure}[!htbp]
   \centering
@@ -1726,8 +968,7 @@ CCM 分析得
 \end{figure}
 
 若 $L_{\mathrm{mp}}\to\infty$，则为理想；反之则需要考虑饱和。
-\reviewnote{有限励磁电感说明需要考虑励磁电流，并不必然意味着已经饱和。
-  是否饱和仍需由磁通密度、初始状态与所施加的伏秒共同判断。}
+\reviewnote{有限励磁电感说明需要考虑励磁电流，并不必然意味着已经饱和。是否饱和仍需由磁通密度、初始状态与所施加的伏秒共同判断。}
 
 仍采用伏秒分析，
 \begin{align}
@@ -1737,32 +978,19 @@ CCM 分析得
   B(t)               & =\frac{1}{n_1A_{\mathrm{c}}}\int v_1(t)\,\mathrm{d}t.\label{equ0540}
 \end{align}
 避免积分项过大，造成饱和。
-\reviewnote{手写此处的衔接文字有涂改，按“仍采用伏秒分析”整理。
-  不定积分应包含初始值；式 \eqref{equ0539} 的定积分一般等于磁链变化量
-  $\lambda_1(t_2)-\lambda_1(t_1)$，只有初始磁链取零时才能直接写为终值 $\lambda_1$。}
+\reviewnote{手写此处的衔接文字有涂改，按“仍采用伏秒分析”整理。不定积分应包含初始值；式 \eqref{equ0539} 的定积分一般等于磁链变化量 $\lambda_1(t_2)-\lambda_1(t_1)$，只有初始磁链取零时才能直接写为终值 $\lambda_1$。}
 
 \section{耦合电感模型}
 
 \subsection{强耦合电感}
 
-强耦合时，不考虑漏磁。其物理结构与变压器相似，模型电路图一致，
-分别如图 \ref{pic0509a} 和图 \ref{pic0511} 所示。
-将 $L_{\mathrm{mp}}$ 视为实际储能电感。
+强耦合时，不考虑漏磁。其物理结构与变压器相似，模型电路图一致，分别如图 \ref{pic0509a} 和图 \ref{pic0511} 所示。将 $L_{\mathrm{mp}}$ 视为实际储能电感。
 
-区别在于：$i_1$、$i_2$ 是否同时存在（变压器同时存在）。
-决定电感量：$L_{\mathrm{mp}}$ 与 turn ratio（？）（下文有小组讨论）。
-两个独立变量为 $L_{\mathrm{mp}}$ 与匝数比。
-\reviewnote{手写对 turn ratio 留有问号，此处参照截图 21 识别为“匝数比”。
-  “电流是否同时存在”可用于描述某些具体电路的工作时序，但不宜作为变压器与耦合电感
-  的普遍定义；实际还需结合励磁储能是否为设计目的及其工作方式。手写提及的小组讨论内容未在本次图片中出现。}
+区别在于：$i_1$、$i_2$ 是否同时存在（变压器同时存在）。决定电感量：$L_{\mathrm{mp}}$ 与 turn ratio（？）（下文有小组讨论）。两个独立变量为 $L_{\mathrm{mp}}$ 与匝数比。
+\reviewnote{手写对 turn ratio 留有问号，此处参照截图 21 识别为“匝数比”。“电流是否同时存在”可用于描述某些具体电路的工作时序，但不宜作为变压器与耦合电感的普遍定义；实际还需结合励磁储能是否为设计目的及其工作方式。手写提及的小组讨论内容未在本次图片中出现。}
 
-与普通电感的区别：结构上，普通电感有一对接口，强耦合电感至少有两对接口。
-这意味着普通电感类似一个只有一个口的水槽，“水”即能量从同一个口出入；
-要求不能饱和，稳态有伏秒平衡。
-而强耦合电感则有两个口，一进一出。相比而言，可以认为多个接口共享磁芯能量，可用调控平衡。
-\reviewnote{“可用调控平衡”按手写暂录，原字迹需进一步确认。
-  两个端口并不总是一进一出，传能方向和时序由电路决定；周期稳态下各绕组的磁链仍须复位，
-  不应理解为强耦合电感不再需要伏秒平衡。}
+与普通电感的区别：结构上，普通电感有一对接口，强耦合电感至少有两对接口。这意味着普通电感类似一个只有一个口的水槽，“水”即能量从同一个口出入；要求不能饱和，稳态有伏秒平衡。而强耦合电感则有两个口，一进一出。相比而言，可以认为多个接口共享磁芯能量，可用调控平衡。
+\reviewnote{“可用调控平衡”按手写暂录，原字迹需进一步确认。两个端口并不总是一进一出，传能方向和时序由电路决定；周期稳态下各绕组的磁链仍须复位，不应理解为强耦合电感不再需要伏秒平衡。}
 
 \subsection{弱耦合电感（无磁芯）}
 
@@ -1782,9 +1010,7 @@ CCM 分析得
   \begin{bmatrix}i_1\\i_2\end{bmatrix}.
   \label{equ0542}
 \end{equation}
-\reviewnote{标题中的“无磁芯”按手写保留，但弱耦合并不必然没有磁芯。
-  式 \eqref{equ0541}、\eqref{equ0542} 含 $\mathrm{j}\omega$，属于正弦稳态相量关系，
-  其中 $v_1,v_2,i_1,i_2$ 的符号目前沿用手写；后续宜明确其为相量，并核对同名端及电流参考方向。}
+\reviewnote{标题中的“无磁芯”按手写保留，但弱耦合并不必然没有磁芯。式 \eqref{equ0541}、\eqref{equ0542} 含 $\mathrm{j}\omega$，属于正弦稳态相量关系，其中 $v_1,v_2,i_1,i_2$ 的符号目前沿用手写；后续宜明确其为相量，并核对同名端及电流参考方向。}
 
 \begin{figure}[!htbp]
   \centering
@@ -1878,8 +1104,7 @@ CCM 分析得
   \label{pic0513}
 \end{figure}
 
-上述等效模型具有相同的电流、电压关系，以及相同数量的独立参数，共有三个独立参数。
-令
+上述等效模型具有相同的电流、电压关系，以及相同数量的独立参数，共有三个独立参数。令
 \begin{equation}
   n_{12}=\sqrt{\frac{L_1}{L_2}},\quad L_{12}=n_{12}M_{12},
   \label{equ0543}
@@ -1919,8 +1144,7 @@ CCM 分析得
 
 \section{反向连接}
 
-反向连接，即源载互换。以 Buck 与 Boost 为例，交换电源和负载后，
-同一开关网络可以实现相反方向的功率传输。
+反向连接，即源载互换。以 Buck 与 Boost 为例，交换电源和负载后，同一开关网络可以实现相反方向的功率传输。
 
 \begin{figure}[!htbp]
   \centering
@@ -1976,9 +1200,7 @@ Buck 中，
   \label{equ0602}
 \end{equation}
 这里的 $D$ 指接 1 端口的时长，与前文的 $D'$ 等价。
-\reviewnote{“时长”按手写保留，严格说应为接通位置 1 的时长占开关周期的比例。
-  此处与前文 $D'$ 的对应，针对 Boost 的占空比定义；不能将全章的 $D$ 与 $D'$ 一概互换。
-  源载互换还需开关器件允许相应方向的电流，不能仅交换普通单向 Buck 的电源与负载。}
+\reviewnote{“时长”按手写保留，严格说应为接通位置 1 的时长占开关周期的比例。此处与前文 $D'$ 的对应，针对 Boost 的占空比定义；不能将全章的 $D$ 与 $D'$ 一概互换。源载互换还需开关器件允许相应方向的电流，不能仅交换普通单向 Buck 的电源与负载。}
 
 采用带反并联二极管的开关，可构成图 \ref{pic0602} 所示的双向传输电路。
 
@@ -2015,12 +1237,12 @@ Buck 中，
 
 两个变换器级联，变换器 1 的输出作为变换器 2 的输入，有
 \begin{align}
-  \frac{V_1}{V_{\mathrm{in}}} & =M_1(D),\label{equ0603} \\
-  \frac{V_{\mathrm{o}}}{V_1}  & =M_2(D).\label{equ0604}
+  \frac{V_1}{V_{\mathrm{in}}}  & =M_1(D),\label{equ0603} \\
+  \frac{V_{\mathrm{out}}}{V_1} & =M_2(D).\label{equ0604}
 \end{align}
 因此，总变换比为
 \begin{equation}
-  \frac{V_{\mathrm{o}}}{V_{\mathrm{in}}}=M(D)=M_1(D)M_2(D).
+  \frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}=M(D)=M_1(D)M_2(D).
   \label{equ0605}
 \end{equation}
 
@@ -2030,14 +1252,14 @@ Buck 中，
     \draw (1.5,0.4) rectangle (4.2,2.8);
     \draw (6.2,0.4) rectangle (8.9,2.8);
     \node[align=center] at (2.85,1.65) {变换器 1\\[5pt]$\dfrac{V_1}{V_{\mathrm{in}}}=M_1(D)$};
-    \node[align=center] at (7.55,1.65) {变换器 2\\[5pt]$\dfrac{V_{\mathrm{o}}}{V_1}=M_2(D)$};
+    \node[align=center] at (7.55,1.65) {变换器 2\\[5pt]$\dfrac{V_{\mathrm{out}}}{V_1}=M_2(D)$};
     \draw (0,0.9) to[V,l_=$V_{\mathrm{in}}$] (0,2.3) -- (1.5,2.3);
     \draw (0,0.9) -- (1.5,0.9);
     \draw (4.2,2.3) -- (6.2,2.3);\draw (4.2,0.9) -- (6.2,0.9);
     \draw (8.9,2.3) -- (10.5,2.3) to[european resistor,l_=$R$] (10.5,0.9) -- (8.9,0.9);
     \node at (5.2,2.6) {$+$};\node at (5.2,0.65) {$-$};\node at (5.2,1.6) {$V_1$};
     \node[right] at (10.5,2.3) {$+$};\node[right] at (10.5,0.9) {$-$};
-    \node[right=9pt] at (10.5,1.6) {$V_{\mathrm{o}}$};
+    \node[right=9pt] at (10.5,1.6) {$V_{\mathrm{out}}$};
     \draw (5.2,-0.75) node[below] {$D$} -- (5.2,-0.25);
     \draw[-{Latex[length=1.6mm]}] (5.2,-0.25) -| (2.85,0.4);
     \draw[-{Latex[length=1.6mm]}] (5.2,-0.25) -| (7.55,0.4);
@@ -2049,9 +1271,9 @@ Buck 中，
 
 以 Buck 与 Boost 级联为例，
 \begin{align}
-  \frac{V_1}{V_{\mathrm{in}}}            & =D,\label{equ0606}            \\
-  \frac{V_{\mathrm{o}}}{V_1}             & =\frac{1}{D'},\label{equ0607} \\
-  \frac{V_{\mathrm{o}}}{V_{\mathrm{in}}} & =\frac{D}{D'}.\label{equ0608}
+  \frac{V_1}{V_{\mathrm{in}}}              & =D,\label{equ0606}            \\
+  \frac{V_{\mathrm{out}}}{V_1}             & =\frac{1}{D'},\label{equ0607} \\
+  \frac{V_{\mathrm{out}}}{V_{\mathrm{in}}} & =\frac{D}{D'}.\label{equ0608}
 \end{align}
 这里沿用 $D'=1-D$。
 
@@ -2075,7 +1297,7 @@ Buck 中，
     \node[right] at (4.35,1.8) {$+$};\node[right] at (4.35,0.7) {$-$};
     \node[right=8pt] at (4.35,1.25) {$V_1$};
     \node[right] at (9.65,2.5) {$+$};\node[right] at (9.65,0) {$-$};
-    \node[right=9pt] at (9.65,1.25) {$V_{\mathrm{o}}$};
+    \node[right=9pt] at (9.65,1.25) {$V_{\mathrm{out}}$};
     \node at (2.2,-0.55) {Buck};\node at (7.4,-0.55) {Boost};
   \end{notescircuit}
   \caption{Buck 与 Boost 级联的开关电路}
@@ -2096,9 +1318,9 @@ Buck 中，
   \label{pic0605}
 \end{figure}
 
-手写稿给出的合并后电路为 Buck--Boost，其变换比为
+手写稿给出的合并后电路为 Buck-Boost，其变换比为
 \begin{equation}
-  \frac{V_{\mathrm{o}}}{V_{\mathrm{in}}}=-\frac{D}{D'}.
+  \frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}=-\frac{D}{D'}.
   \label{equ0609}
 \end{equation}
 
@@ -2115,30 +1337,24 @@ Buck 中，
     \foreach \p in {(2.5,0),(5.5,0),(5.5,3)} {\node[circ] at \p {};}
     \node[above] at (2,3) {$1$};\node[above] at (3,3) {$2$};
     \node[right] at (6.8,3) {$+$};\node[right] at (6.8,0) {$-$};
-    \node[right=9pt] at (6.8,1.5) {$V_{\mathrm{o}}$};
+    \node[right=9pt] at (6.8,1.5) {$V_{\mathrm{out}}$};
   \end{notescircuit}
-  \caption{手写稿所示的反相 Buck--Boost 合并结果}
+  \caption{手写稿所示的反相 Buck-Boost 合并结果}
   \label{pic0606}
 \end{figure}
-\reviewnote{“移除 $C$”中的 $C$ 对应级联电路的中间电容 $C_1$，不是输出电容 $C_2$。
-  无互感的串联电感可合并为 $L=L_1+L_2$，但移除储能元件会改变动态特性。
-  原稿先得到正变换比 $D/D'$，后又写为 $-D/D'$；仅合并电感和同步开关不能直接改变输出极性，
-  还需说明端口重接或输出参考方向的改变。图 \ref{pic0606} 与式 \eqref{equ0609} 保留手写的反相结果，
-  不应据此视为与图 \ref{pic0604} 在原端口定义下完全等效。}
+\reviewnote{“移除 $C$”中的 $C$ 对应级联电路的中间电容 $C_1$，不是输出电容 $C_2$。无互感的串联电感可合并为 $L=L_1+L_2$，但移除储能元件会改变动态特性。原稿先得到正变换比 $D/D'$，后又写为 $-D/D'$；仅合并电感和同步开关不能直接改变输出极性，还需说明端口重接或输出参考方向的改变。图 \ref{pic0606} 与式 \eqref{equ0609} 保留手写的反相结果，不应据此视为与图 \ref{pic0604} 在原端口定义下完全等效。}
 
 \section{差分连接}
 
-两个变换器共用输入电源，负载接在两个输出端之间。
-变换器 1 由 $D$ 控制，变换器 2 由 $D'$ 控制。手写框图中的关系为
+两个变换器共用输入电源，负载接在两个输出端之间。变换器 1 由 $D$ 控制，变换器 2 由 $D'$ 控制。手写框图中的关系为
 \begin{align}
   V_1 & =M(D)V_{\mathrm{in}},\label{equ0610}  \\
   V_1 & =M(D')V_{\mathrm{in}}.\label{equ0611}
 \end{align}
-\reviewnote{下方变换器框内的电压下标暂识别为 $1$，按原稿保留在式 \eqref{equ0611} 和框图中；
-  但该输出端标为 $V_2$，结合后续差分关系，疑应为 $V_2=M(D')V_{\mathrm{in}}$。}
+\reviewnote{下方变换器框内的电压下标暂识别为 $1$，按原稿保留在式 \eqref{equ0611} 和框图中；但该输出端标为 $V_2$，结合后续差分关系，疑应为 $V_2=M(D')V_{\mathrm{in}}$。}
 负载电压为
 \begin{equation}
-  V_{\mathrm{o}}=V_1-V_2.
+  V_{\mathrm{out}}=V_1-V_2.
   \label{equ0612}
 \end{equation}
 正负性与 $|V_1|$、$|V_2|$ 相关。
@@ -2161,7 +1377,7 @@ Buck 中，
     \node at (6.25,4.5) {$+$};\node at (6.25,3.6) {$-$};\node at (6.25,4.05) {$V_1$};
     \node at (6.25,1.4) {$+$};\node at (6.25,0.5) {$-$};\node at (6.25,0.95) {$V_2$};
     \node[right] at (8,4.6) {$+$};\node[right] at (8,1.5) {$-$};
-    \node[right=9pt] at (8,3.05) {$V_{\mathrm{o}}$};
+    \node[right=9pt] at (8,3.05) {$V_{\mathrm{out}}$};
     \draw[-{Latex[length=1.6mm]}] (3.6,2.45) node[below] {$D$} -- (3.6,3.1);
     \draw[-{Latex[length=1.6mm]}] (3.6,-0.65) node[below] {$D'$} -- (3.6,0);
   \end{notescircuit}
@@ -2171,7 +1387,7 @@ Buck 中，
 
 以两个 Buck 为例，两路输出分别为 $DV_{\mathrm{in}}$ 与 $D'V_{\mathrm{in}}$，故
 \begin{equation}
-  V_{\mathrm{o}}=DV_{\mathrm{in}}-D'V_{\mathrm{in}}=(2D-1)V_{\mathrm{in}}.
+  V_{\mathrm{out}}=DV_{\mathrm{in}}-D'V_{\mathrm{in}}=(2D-1)V_{\mathrm{in}}.
   \label{equ0613}
 \end{equation}
 手写图由两路对地滤波电容，进一步改画为跨接在负载两端的电容。
@@ -2200,7 +1416,7 @@ Buck 中，
       \node at (5.2,3.65) {$+$};\node at (5.2,2.6) {$-$};\node[right] at (5.2,3.1) {$V_1$};
       \node at (5.2,0.65) {$+$};\node at (5.2,-0.4) {$-$};\node[right] at (5.2,0.1) {$V_2$};
       \node[right] at (6.1,4) {$+$};\node[right] at (6.1,1) {$-$};
-      \node[right=9pt] at (6.1,2.5) {$V_{\mathrm{o}}$};
+      \node[right=9pt] at (6.1,2.5) {$V_{\mathrm{out}}$};
     \end{notescircuit}
     \caption{两路 Buck 输出作差}
     \label{pic0608a}
@@ -2224,7 +1440,7 @@ Buck 中，
       \node[above] at (1.75,4) {$1$};\node[left] at (1.75,3.3) {$2$};
       \node[above] at (1.75,1) {$2$};\node[left] at (1.75,0.3) {$1$};
       \node[right] at (6.1,4) {$+$};\node[right] at (6.1,1) {$-$};
-      \node[right=9pt] at (6.1,2.5) {$V_{\mathrm{o}}$};
+      \node[right=9pt] at (6.1,2.5) {$V_{\mathrm{out}}$};
     \end{notescircuit}
     \caption{电容跨接负载的差模形式}
     \label{pic0608b}
@@ -2232,9 +1448,7 @@ Buck 中，
   \caption{两个 Buck 的差分电路及手写的滤波改接过程}
   \label{pic0608}
 \end{figure}
-\reviewnote{两只对地电容改为一只跨负载电容，只能在相应条件下讨论差模等效，
-  不能直接视为包含共模行为在内的完全等效电路；电容数值也需重新换算。
-  两个电感合并时，同样应明确其无互感及差模电流条件。}
+\reviewnote{两只对地电容改为一只跨负载电容，只能在相应条件下讨论差模等效，不能直接视为包含共模行为在内的完全等效电路；电容数值也需重新换算。两个电感合并时，同样应明确其无互感及差模电流条件。}
 
 进一步将开关和滤波回路重排，可画成单相全桥形式。
 
@@ -2253,7 +1467,7 @@ Buck 中，
     \foreach \p in {(2.15,3.8),(2.15,0),(5,1.8),(7.4,1.8)} {\node[circ] at \p {};}
     \node[left] at (2.15,2.9) {$1$};\node[left] at (2.15,0.7) {$2$};
     \node[right] at (9.65,2.9) {$2$};\node[right] at (9.65,0.7) {$1$};
-    \node at (5,3.1) {$+$};\node at (7.4,3.1) {$-$};\node at (6.2,3.1) {$V_{\mathrm{o}}$};
+    \node at (5,3.1) {$+$};\node at (7.4,3.1) {$-$};\node at (6.2,3.1) {$V_{\mathrm{out}}$};
   \end{notescircuit}
   \caption{差分 Buck 电路重排得到的单相全桥形式}
   \label{pic0609}
@@ -2274,23 +1488,18 @@ Buck 中，
     \draw[waveform] (0,-1) -- (1,1);
     \node[below left] at (0,0) {$0$};\node[left] at (0,1) {$1$};\node[left] at (0,-1) {$-1$};
     \node[below right] at (0.5,0) {$0.5$};\node[below] at (1,0) {$1$};
-    \node at (0.6,1.45) {$V_{\mathrm{o}}=(2D-1)V_{\mathrm{in}}$};
+    \node at (0.6,1.45) {$V_{\mathrm{out}}=(2D-1)V_{\mathrm{in}}$};
   \end{notesplot}
   \caption{差分 Buck 的变换比与占空比关系}
   \label{pic0610}
 \end{figure}
 
-固定 $D$ 时，即为 DC--DC 变换，可调极性，但不可放大（两个 Buck）。
-改变 $D$ 时，尤其是在正、负区域改变时，可得逆变器（DC--AC）。
-\reviewnote{“不可放大”针对理想双 Buck 差分电路的输出电压幅值，即 $|V_{\mathrm{o}}|\leq V_{\mathrm{in}}$，
-  不宜推广为所有差分连接的性质。原稿“正、负区域”应指 $M(D)$ 或输出电压的正、负，
-  而非占空比 $D$ 取负值；相应分界为 $D=0.5$。}
+固定 $D$ 时，即为 DC--DC 变换，可调极性，但不可放大（两个 Buck）。改变 $D$ 时，尤其是在正、负区域改变时，可得逆变器（DC--AC）。
+\reviewnote{“不可放大”针对理想双 Buck 差分电路的输出电压幅值，即 $|V_{\mathrm{out}}|\leq V_{\mathrm{in}}$，不宜推广为所有差分连接的性质。原稿“正、负区域”应指 $M(D)$ 或输出电压的正、负，而非占空比 $D$ 取负值；相应分界为 $D=0.5$。}
 
 \subsection{三相逆变器}
 
-三相逆变器（截图 1、2）。将差分连接推广到三个变换器，即可得到三相逆变器。
-三个变换器共用直流电源，输出端接三相交流负载；各变换器的输出为
-$V_1=M(D_1)V_{\mathrm{in}}$、$V_2=M(D_2)V_{\mathrm{in}}$ 和 $V_3=M(D_3)V_{\mathrm{in}}$。
+三相逆变器（截图 1、2）。将差分连接推广到三个变换器，即可得到三相逆变器。三个变换器共用直流电源，输出端接三相交流负载；各变换器的输出为 $V_1=M(D_1)V_{\mathrm{in}}$、$V_2=M(D_2)V_{\mathrm{in}}$ 和 $V_3=M(D_3)V_{\mathrm{in}}$。
 
 \begin{figure}[!htbp]
   \centering
@@ -2335,15 +1544,10 @@ $V_1=M(D_1)V_{\mathrm{in}}$、$V_2=M(D_2)V_{\mathrm{in}}$ 和 $V_3=M(D_3)V_{\mat
   V_{bn} & =V_2-V_n,\label{equ0617} \\
   V_{cn} & =V_3-V_n.\label{equ0618}
 \end{align}
-控制各变换器，使其输出电压包含相同的直流偏置。
-该直流偏置会出现在中性点电压 $V_n$ 中，并在计算各相电压时相消，
-因此相电压不含直流偏置。
-\reviewnote{上述关系对应截图中的平衡星形负载，且中性点未固定连接到直流参考点。
-  此处大写 $V_1,V_2,V_3,V_n$ 沿用截图；用于逆变器时，宜明确它们表示相应时刻的电压或开关周期平均电压，
-  不能将全部量都理解为恒定直流值。}
+控制各变换器，使其输出电压包含相同的直流偏置。该直流偏置会出现在中性点电压 $V_n$ 中，并在计算各相电压时相消，因此相电压不含直流偏置。
+\reviewnote{上述关系对应截图中的平衡星形负载，且中性点未固定连接到直流参考点。此处大写 $V_1,V_2,V_3,V_n$ 沿用截图；用于逆变器时，宜明确它们表示相应时刻的电压或开关周期平均电压，不能将全部量都理解为恒定直流值。}
 
-基于三个 Buck 变换器的三相逆变器，为清晰起见可重画为图 \ref{pic0612}。
-这种电路称为“电压源型逆变器”，也称由 Buck 衍生的三相逆变器。
+基于三个 Buck 变换器的三相逆变器，为清晰起见可重画为图 \ref{pic0612}。这种电路称为“电压源型逆变器”，也称由 Buck 衍生的三相逆变器。
 
 \begin{figure}[!htbp]
   \centering
@@ -2384,9 +1588,7 @@ $V_1=M(D_1)V_{\mathrm{in}}$、$V_2=M(D_2)V_{\mathrm{in}}$ 和 $V_3=M(D_3)V_{\mat
 
 \subsection{三端开关网络}
 
-将电感与单刀双掷开关组成三端单元，其端口记为 $a,b,c$；
-外部输入端、输出端与公共端分别记为 $A,B,C$，如图 \ref{pic0613} 所示。
-改变三端单元与外部端口的连接关系，可得到不同的变换器。
+将电感与单刀双掷开关组成三端单元，其端口记为 $a,b,c$；外部输入端、输出端与公共端分别记为 $A,B,C$，如图 \ref{pic0613} 所示。改变三端单元与外部端口的连接关系，可得到不同的变换器。
 
 \begin{figure}[!htbp]
   \centering
@@ -2406,15 +1608,13 @@ $V_1=M(D_1)V_{\mathrm{in}}$、$V_2=M(D_2)V_{\mathrm{in}}$ 和 $V_3=M(D_3)V_{\mat
     \node[above left=2pt] at (2.6,3.2) {$1$};\node[left=4pt] at (3,2.25) {$2$};
     \draw[densely dashed,line width=0.4pt] (1.85,0.75) rectangle (6.2,3.95);
     \node[above] at (4.0,3.95) {三端单元};
-    \node at (9.6,2.9) {$+$};\node at (9.6,1.6) {$V_{\mathrm{o}}$};\node at (9.6,0.3) {$-$};
+    \node at (9.6,2.9) {$+$};\node at (9.6,1.6) {$V_{\mathrm{out}}$};\node at (9.6,0.3) {$-$};
   \end{notescircuit}
   \caption{电感与单刀双掷开关组成的三端网络}
   \label{pic0613}
 \end{figure}
 
-三种连接方式为：$a$--$A$、$b$--$B$、$c$--$C$ 对应 Buck；
-$a$--$C$、$b$--$A$、$c$--$B$ 对应 Boost；
-$a$--$A$、$b$--$C$、$c$--$B$ 对应 Buck--Boost。
+三种连接方式为：$a$--$A$、$b$--$B$、$c$--$C$ 对应 Buck；$a$--$C$、$b$--$A$、$c$--$B$ 对应 Boost；$a$--$A$、$b$--$C$、$c$--$B$ 对应 Buck-Boost。
 
 \begin{figure}[!htbp]
   \centering
@@ -2451,15 +1651,15 @@ $a$--$A$、$b$--$C$、$c$--$B$ 对应 Buck--Boost。
 
 \begin{equation}
   \begin{cases}
-    V_{ab}=V_{AB}=V_{\mathrm{in}}-V_{\mathrm{o}}, \\
-    V_{cb}=V_{CB}=-V_{\mathrm{o}}.
+    V_{ab}=V_{AB}=V_{\mathrm{in}}-V_{\mathrm{out}}, \\
+    V_{cb}=V_{CB}=-V_{\mathrm{out}}.
   \end{cases}
   \label{equ0622}
 \end{equation}
 \begin{align}
-  \Rightarrow\quad & D(V_{\mathrm{in}}-V_{\mathrm{o}})+D'(-V_{\mathrm{o}})=0,
-  \label{equ0623}                                                             \\
-  \Rightarrow\quad & V_{\mathrm{o}}=DV_{\mathrm{in}}.\label{equ0624}
+  \Rightarrow\quad & D(V_{\mathrm{in}}-V_{\mathrm{out}})+D'(-V_{\mathrm{out}})=0,
+  \label{equ0623}                                                                 \\
+  \Rightarrow\quad & V_{\mathrm{out}}=DV_{\mathrm{in}}.\label{equ0624}
 \end{align}
 此时为 Buck 变换器。
 
@@ -2468,41 +1668,38 @@ $a$--$A$、$b$--$C$、$c$--$B$ 对应 Buck--Boost。
 \begin{equation}
   \begin{cases}
     V_{ab}=V_{CA}=-V_{\mathrm{in}}, \\
-    V_{cb}=V_{BA}=V_{\mathrm{o}}-V_{\mathrm{in}}.
+    V_{cb}=V_{BA}=V_{\mathrm{out}}-V_{\mathrm{in}}.
   \end{cases}
   \label{equ0625}
 \end{equation}
 \begin{align}
-  \Rightarrow\quad & D(-V_{\mathrm{in}})+D'(V_{\mathrm{o}}-V_{\mathrm{in}})=0,
-  \label{equ0626}                                                               \\
-  \Rightarrow\quad & V_{\mathrm{o}}=\frac{1}{D'}V_{\mathrm{in}}.\label{equ0627}
+  \Rightarrow\quad & D(-V_{\mathrm{in}})+D'(V_{\mathrm{out}}-V_{\mathrm{in}})=0,
+  \label{equ0626}                                                                 \\
+  \Rightarrow\quad & V_{\mathrm{out}}=\frac{1}{D'}V_{\mathrm{in}}.\label{equ0627}
 \end{align}
 此时为 Boost 变换器。
-\reviewnote{手写式 \eqref{equ0627} 的分母有涂改，此处按最终字迹识别为 $D'$；
-  这一读法也与式 \eqref{equ0626} 一致。}
+\reviewnote{手写式 \eqref{equ0627} 的分母有涂改，此处按最终字迹识别为 $D'$；这一读法也与式 \eqref{equ0626} 一致。}
 
 \subsubsection{接法三：$a$--$A$、$b$--$C$、$c$--$B$}
 
 \begin{equation}
   \begin{cases}
     V_{ab}=V_{AC}=V_{\mathrm{in}}, \\
-    V_{cb}=V_{BC}=V_{\mathrm{o}}.
+    V_{cb}=V_{BC}=V_{\mathrm{out}}.
   \end{cases}
   \label{equ0628}
 \end{equation}
 \begin{align}
-  \Rightarrow\quad & DV_{\mathrm{in}}+D'V_{\mathrm{o}}=0,
-  \label{equ0629}                                                                \\
-  \Rightarrow\quad & V_{\mathrm{o}}=-\frac{D}{D'}V_{\mathrm{in}}.\label{equ0630}
+  \Rightarrow\quad & DV_{\mathrm{in}}+D'V_{\mathrm{out}}=0,
+  \label{equ0629}                                                                  \\
+  \Rightarrow\quad & V_{\mathrm{out}}=-\frac{D}{D'}V_{\mathrm{in}}.\label{equ0630}
 \end{align}
-此时为 Buck--Boost 变换器。
-\reviewnote{上述推导以 $D'=1-D$ 为前提，电压变换关系采用理想器件、周期稳态和连续导通的两状态模型。
-  “旋转”表示三端单元与外部端口重新配接，电压下标与参考极性需随接法一并核对。}
+此时为 Buck-Boost 变换器。
+\reviewnote{上述推导以 $D'=1-D$ 为前提，电压变换关系采用理想器件、周期稳态和连续导通的两状态模型。“旋转”表示三端单元与外部端口重新配接，电压下标与参考极性需随接法一并核对。}
 
 \subsection{对偶三端网络}
 
-电容与单刀双掷开关也可组成三端单元，得到对偶三端网络，
-如图 \ref{pic0615} 所示。
+电容与单刀双掷开关也可组成三端单元，得到对偶三端网络，如图 \ref{pic0615} 所示。
 
 \begin{figure}[!htbp]
   \centering
@@ -2524,7 +1721,7 @@ $a$--$A$、$b$--$C$、$c$--$B$ 对应 Buck--Boost。
     \node[above=4pt] at (3.6,3.2) {$1$};\node[right=4pt] at (4,2.25) {$2$};
     \draw[densely dashed,line width=0.4pt] (2.55,0.75) rectangle (5.65,3.95);
     \node[above] at (4.1,3.95) {三端单元};
-    \node at (10.1,2.9) {$+$};\node at (10.1,1.6) {$V_{\mathrm{o}}$};\node at (10.1,0.3) {$-$};
+    \node at (10.1,2.9) {$+$};\node at (10.1,1.6) {$V_{\mathrm{out}}$};\node at (10.1,0.3) {$-$};
   \end{notescircuit}
   \caption{电容与单刀双掷开关组成的对偶三端网络}
   \label{pic0615}
@@ -2556,9 +1753,6 @@ $a$--$A$、$b$--$C$、$c$--$B$ 对应 Buck--Boost。
   \caption{对偶三端单元的电流源等效表示}
   \label{pic0616}
 \end{figure}
-\reviewnote{右侧电流源的下标较模糊，此处暂识别为 $2$，需与原稿确认。
-  两个电流源的箭头均按手写保留为向上；它们是电流参考方向，
-  实际传能分析时应核对各电流的正负，不能同时默认两者均为流入单元的正电流。
-  以电流源代替电感还需明确电流纹波的近似条件。}
+\reviewnote{右侧电流源的下标较模糊，此处暂识别为 $2$，需与原稿确认。两个电流源的箭头均按手写保留为向上；它们是电流参考方向，实际传能分析时应核对各电流的正负，不能同时默认两者均为流入单元的正电流。以电流源代替电感还需明确电流纹波的近似条件。}
 
 \end{document}

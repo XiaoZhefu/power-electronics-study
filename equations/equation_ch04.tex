@@ -1,0 +1,395 @@
+% chktex-file 1
+% chktex-file 2
+% chktex-file 3
+% chktex-file 8
+% chktex-file 11
+% chktex-file 12
+% chktex-file 24
+% chktex-file 26
+% chktex-file 36
+% chktex-file 44
+
+\DefineEquation{equ0401}{
+  \begin{align}
+    I_{\mathrm{L}}           & =I_{\mathrm{out}}=\frac{V_{\mathrm{out}}}{R}=\frac{DV_{\mathrm{in}}}{R}, \label{equ0401} \\
+    \Delta i_{\mathrm{L,pk}} & = \frac{1}{2}\Delta i_{\mathrm{L,pp}}=\frac{V_{\mathrm{in}}DD'T_{\mathrm{s}}}{2L}.
+    \label{equ0402}
+  \end{align}
+}
+
+\DefineEquation{equ0403}{
+  \begin{equation}
+    \frac{DV_{\mathrm{in}}}{R}=\frac{V_{\mathrm{in}}DD'T_{\mathrm{s}}}{2L}.
+    \label{equ0403}
+  \end{equation}
+}
+
+\DefineEquation{equ0404}{
+  \begin{equation}
+    \frac{DV_{\mathrm{in}}}{R}<\frac{V_{\mathrm{in}}DD'T_{\mathrm{s}}}{2L}
+    \quad\Rightarrow\quad \frac{2L}{RT_{\mathrm{s}}}<D'
+    \label{equ0404}
+  \end{equation}
+}
+
+\DefineEquation{equ0405}{
+  \begin{equation}
+    K=\frac{2L}{RT_{\mathrm{s}}},\quad K_{\mathrm{crit}}(D)=D'=1-D,
+    \label{equ0405}
+  \end{equation}
+}
+
+\DefineEquation{equ0406}{
+  \begin{equation}
+    R_{\mathrm{crit}}(D)=\frac{2L}{D'T_{\mathrm{s}}}.
+    \label{equ0406}
+  \end{equation}
+}
+
+\DefineEquation{equ0407}{
+  \begin{equation}
+    \langle v_{\mathrm{L}}\rangle=0,\quad \langle i_{\mathrm{C}}\rangle=0.
+    \label{equ0407}
+  \end{equation}
+}
+
+\DefineEquation{equ0408}{
+  \begin{align}
+     & \left\{
+    \begin{aligned}
+      v_{\mathrm{L}}(t) & =v_{\mathrm{in}}(t)-v_{\mathrm{out}}(t)\approx V_{\mathrm{in}}-V_{\mathrm{out}}, \\
+      i_{\mathrm{C}}(t) & =i_{\mathrm{L}}(t)-\frac{v_{\mathrm{out}}(t)}{R}
+      \approx i_{\mathrm{L}}(t)-\frac{V_{\mathrm{out}}}{R}.
+    \end{aligned}
+    \right.
+    \label{equ0408} \\
+    \intertext{\qquad{}接状态 2 时，}
+     & \left\{
+    \begin{aligned}
+      v_{\mathrm{L}}(t) & =-v_{\mathrm{out}}(t)\approx-V_{\mathrm{out}},   \\
+      i_{\mathrm{C}}(t) & =i_{\mathrm{L}}(t)-\frac{v_{\mathrm{out}}(t)}{R}
+      \approx i_{\mathrm{L}}(t)-\frac{V_{\mathrm{out}}}{R}.
+    \end{aligned}
+    \right.
+    \label{equ0409} \\
+    \intertext{\qquad{}接状态 3 时，$i_{\mathrm{L}}(t)=0$，且}
+     & \left\{
+    \begin{aligned}
+      v_{\mathrm{L}}(t) & =0,                                                                \\
+      i_{\mathrm{C}}(t) & =-\frac{v_{\mathrm{out}}(t)}{R}\approx-\frac{V_{\mathrm{out}}}{R}.
+    \end{aligned}
+    \right.
+    \label{equ0410}
+  \end{align}
+}
+
+\DefineEquation{equ0411}{
+  \begin{alignat}{2}
+    \phantom{\Rightarrow} & \;                                                                      & \frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}v_{\mathrm{L}}(t)\,\mathrm{d}t
+                          & =D_1(V_{\mathrm{in}}-V_{\mathrm{out}})+D_2(-V_{\mathrm{out}})+D_3(0)=0,
+    \label{equ0411}                                                                                                                                                                 \\
+    \Rightarrow           & \;                                                                      & V_{\mathrm{out}}
+                          & =\frac{D_1}{D_1+D_2}V_{\mathrm{in}},
+    \label{equ0412}                                                                                                                                                                 \\
+    \Rightarrow           & \;                                                                      & M(D_1,K)
+                          & =\frac{D_1}{D_1+D_2}.\text{\qquad{}（此处 $D_2$ 待求）}
+    \label{equ0413}                                                                                                                                                                 \\
+    \intertext{\qquad{}由电荷平衡，}
+    \phantom{\Rightarrow} & \;                                                                      & \frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}i_{\mathrm{C}}(t)\,\mathrm{d}t
+                          & =\frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}
+    \left(i_{\mathrm{L}}(t)-\frac{v_{\mathrm{out}}(t)}{R}\right)\,\mathrm{d}t=0, \notag                                                                                             \\*
+    \Rightarrow           & \;                                                                      & I_{\mathrm{L}}
+                          & =\frac{V_{\mathrm{out}}}{R}.
+    \label{equ0414}
+  \end{alignat}
+}
+
+\DefineEquation{equ0415}{
+  \begin{equation}
+    i_{\mathrm{L}}(D_1T_{\mathrm{s}})=\Delta i_{\mathrm{L,pp}}
+    =\frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}D_1T_{\mathrm{s}}.
+    \label{equ0415}
+  \end{equation}
+}
+
+\DefineEquation{equ0416}{
+  \begin{alignat}{2}
+    \phantom{\Rightarrow} & \;                                                                                         & \langle i_{\mathrm{L}}\rangle = I_{\mathrm{L}}=\frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}i_{\mathrm{L}}(t)\,\mathrm{d}t
+                          & =\frac{1}{T_{\mathrm{s}}}\frac{1}{2}\Delta i_{\mathrm{L,pp}}(D_1+D_2)T_{\mathrm{s}} \notag                                                                                                                                                                       \\*[3pt]
+                          &                                                                                            &                                                                                                                              & =\frac{1}{T_{\mathrm{s}}}\frac{1}{2}
+    \frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}D_1T_{\mathrm{s}}(D_1+D_2)T_{\mathrm{s}},
+    \label{equ0416}                                                                                                                                                                                                                                                                          \\*[3pt]
+    \Rightarrow           & \;                                                                                         & \frac{V_{\mathrm{out}}}{R}
+                          & =\frac{D_1T_{\mathrm{s}}}{2L}(D_1+D_2)(V_{\mathrm{in}}-V_{\mathrm{out}}).
+    \label{equ0417}
+  \end{alignat}
+}
+
+\DefineEquation{equ0418}{
+  \begin{equation}
+    \begin{cases}
+      V_{\mathrm{out}}=V_{\mathrm{in}}\dfrac{D_1}{D_1+D_2}, \\[11pt]
+      \dfrac{V_{\mathrm{out}}}{R}=\dfrac{D_1T_{\mathrm{s}}}{2L}(D_1+D_2)(V_{\mathrm{in}}-V_{\mathrm{out}}),
+    \end{cases}
+    \label{equ0418}
+  \end{equation}
+}
+
+\DefineEquation{equ0419}{
+  \begin{equation}
+    M(D_1,K)=\frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}
+    =\frac{2}{1+\sqrt{1+4K/D_1^2}},\quad
+    K=\frac{2L}{RT_{\mathrm{s}}}<K_{\mathrm{crit}}.
+    \label{equ0419}
+  \end{equation}
+}
+
+\DefineEquation{equ0420}{
+  \begin{equation}
+    M(D,K)=
+    \begin{cases}
+      D,                            & K\ge K_{\mathrm{crit}}, \\[8pt]
+      \dfrac{2}{1+\sqrt{1+4K/D^2}}, & K<K_{\mathrm{crit}}.
+    \end{cases}
+    \label{equ0420}
+  \end{equation}
+}
+
+\DefineEquation{equ0421}{
+  \begin{equation}
+    \Delta i_{\mathrm{L,pp}}
+    \approx\left.\frac{\mathrm{d}i_{\mathrm{L}}(t)}{\mathrm{d}t}\right|_{0\le t<D_1T_{\mathrm{s}}}D_1T_{\mathrm{s}}
+    \approx\frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}D_1T_{\mathrm{s}}.
+    \label{equ0421}
+  \end{equation}
+}
+
+\DefineEquation{equ0422}{
+  \begin{alignat}{2}
+    \phantom{\Rightarrow} & \;                                         & I_{\mathrm{L}}
+                          & =\frac{D_1+D_2}{2}\Delta i_{\mathrm{L,pp}}
+    =\frac{1-D_3}{2}\Delta i_{\mathrm{L,pp}}, \label{equ0422}                                     \\*[3pt]
+    \Rightarrow           & \;                                         & \Delta i_{\mathrm{L,pk}}
+                          & =\Delta i_{\mathrm{L,pp}}-I_{\mathrm{L}}
+    =\frac{1+D_3}{2}\Delta i_{\mathrm{L,pp}}>\frac{1}{2}\Delta i_{\mathrm{L,pp}}. \label{equ0423}
+  \end{alignat}
+}
+
+\DefineEquation{equ0424}{
+  \begin{equation}
+    i_{\mathrm{C}}(t)=i_{\mathrm{L}}(t)-\frac{v_{\mathrm{out}}(t)}{R}
+    \approx i_{\mathrm{L}}(t)-I_{\mathrm{L}}.
+    \label{equ0424}
+  \end{equation}
+}
+
+\DefineEquation{equ0425}{
+  \begin{equation}
+    t_2-t_1=\frac{\Delta i_{\mathrm{L,pk}}}{\Delta i_{\mathrm{L,pp}}}(D_1+D_2)T_{\mathrm{s}}
+    =\frac{1-D_3^2}{2}T_{\mathrm{s}}.
+    \label{equ0425}
+  \end{equation}
+}
+
+\DefineEquation{equ0426}{
+  \begin{align}
+    \Delta v_{\mathrm{out,pp}}
+     & =\frac{Q}{C}=\frac{1}{C}\int_{t_1}^{t_2}i_{\mathrm{C}}(t)\,\mathrm{d}t \notag \\*[3pt]
+     & \approx\frac{t_2-t_1}{2C}\Delta i_{\mathrm{L,pk}}
+    =\frac{(1+D_3)^2 I_{\mathrm{L}}T_{\mathrm{s}}}{4C}
+    =\frac{(1+D_3)^2 V_{\mathrm{out}}T_{\mathrm{s}}}{4RC}.
+    \label{equ0426}
+  \end{align}
+}
+
+\DefineEquation{equ0427}{
+  \begin{align}
+    I_{\mathrm{L}}           & =\frac{V_{\mathrm{out}}}{D'R}=\frac{V_{\mathrm{in}}}{D'^2R}, \label{equ0427}    \\
+    \Delta i_{\mathrm{L,pk}} & =\frac{1}{2}\Delta i_{\mathrm{L,pp}}=\frac{V_{\mathrm{in}}}{2L}DT_{\mathrm{s}}.
+    \label{equ0428}
+  \end{align}
+}
+
+\DefineEquation{equ0429}{
+  \begin{equation}
+    K=\frac{2L}{RT_{\mathrm{s}}},\quad K_{\mathrm{crit}}(D)=DD'^2=D(1-D)^2.
+    \label{equ0429}
+  \end{equation}
+}
+
+\DefineEquation{equ0430}{
+  \begin{equation}
+    \frac{V_{\mathrm{in}}}{D'^2R}=\frac{V_{\mathrm{in}}}{2L}DT_{\mathrm{s}}
+    \quad\Rightarrow\quad K=K_{\mathrm{crit}}(D).
+    \label{equ0430}
+  \end{equation}
+}
+
+\DefineEquation{equ0431}{
+  \begin{equation}
+    K_{\mathrm{crit}}\!\left(\frac{1}{3}\right)=\frac{4}{27}.
+    \label{equ0431}
+  \end{equation}
+}
+
+\DefineEquation{equ0432}{
+  \begin{align}
+     & \left\{
+    \begin{aligned}
+      v_{\mathrm{L}}(t) & =V_{\mathrm{in}},                                                  \\
+      i_{\mathrm{C}}(t) & =-\frac{v_{\mathrm{out}}(t)}{R}\approx-\frac{V_{\mathrm{out}}}{R}.
+    \end{aligned}
+    \right.
+    \label{equ0432} \\
+    \intertext{\qquad{}接状态 2 时，}
+     & \left\{
+    \begin{aligned}
+      v_{\mathrm{L}}(t) & =V_{\mathrm{in}}-v_{\mathrm{out}}(t)\approx V_{\mathrm{in}}-V_{\mathrm{out}}, \\
+      i_{\mathrm{C}}(t) & =i_{\mathrm{L}}(t)-\frac{v_{\mathrm{out}}(t)}{R}
+      \approx i_{\mathrm{L}}(t)-\frac{V_{\mathrm{out}}}{R}.
+    \end{aligned}
+    \right.
+    \label{equ0433} \\
+    \intertext{\qquad{}接状态 3 时，$i_{\mathrm{L}}(t)=0$，且}
+     & \left\{
+    \begin{aligned}
+      v_{\mathrm{L}}(t) & =0,                                                                \\
+      i_{\mathrm{C}}(t) & =-\frac{v_{\mathrm{out}}(t)}{R}\approx-\frac{V_{\mathrm{out}}}{R}.
+    \end{aligned}
+    \right.
+    \label{equ0434}
+  \end{align}
+}
+
+\DefineEquation{equ0435}{
+  \begin{alignat}{2}
+    \phantom{\Rightarrow} & \;                                                                  & \frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}v_{\mathrm{L}}(t)\,\mathrm{d}t
+                          & =D_1V_{\mathrm{in}}+D_2(V_{\mathrm{in}}-V_{\mathrm{out}})+D_3(0)=0,
+    \label{equ0435}                                                                                                                                                             \\
+    \Rightarrow           & \;                                                                  & V_{\mathrm{out}}
+                          & =\frac{D_1+D_2}{D_2}V_{\mathrm{in}},
+    \label{equ0436}                                                                                                                                                             \\
+    \Rightarrow           & \;                                                                  & M(D_1,K)
+                          & =\frac{D_1+D_2}{D_2}.\text{\qquad{}（此处 $D_2$ 待求）}
+    \label{equ0437}                                                                                                                                                             \\
+    \intertext{\qquad{}由电荷平衡，}
+    \phantom{\Rightarrow} & \;                                                                  & \frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}i_{\mathrm{C}}(t)\,\mathrm{d}t
+                          & =\frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}
+    \left(i_{\mathrm{D}}(t)-\frac{v_{\mathrm{out}}(t)}{R}\right)\,\mathrm{d}t=0, \notag                                                                                         \\*
+    \Rightarrow           & \;                                                                  & I_{\mathrm{D}}
+                          & =\frac{V_{\mathrm{out}}}{R}.
+    \label{equ0438}
+  \end{alignat}
+}
+
+\DefineEquation{equ0439}{
+  \begin{equation}
+    i_{\mathrm{L}}(D_1T_{\mathrm{s}})=i_{\mathrm{pk}}=\Delta i_{\mathrm{L,pp}}
+    =\frac{V_{\mathrm{in}}}{L}D_1T_{\mathrm{s}}.
+    \label{equ0439}
+  \end{equation}
+}
+
+\DefineEquation{equ0440}{
+  \begin{alignat}{2}
+    \phantom{\Rightarrow} & \;                                                                                   & \langle i_{\mathrm{L}}\rangle = I_{\mathrm{L}}=\frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}i_{\mathrm{L}}(t)\,\mathrm{d}t
+                          & =\frac{1}{T_{\mathrm{s}}}\frac{1}{2}\Delta i_{\mathrm{L,pp}}(D_1+D_2)T_{\mathrm{s}},
+    \label{equ0440}                                                                                                                                                                                                                                                                                                                                \\*[3pt]
+                          &                                                                                      & \langle i_{\mathrm{D}}\rangle = I_{\mathrm{D}}=\frac{1}{T_{\mathrm{s}}}\int_0^{T_{\mathrm{s}}}i_{\mathrm{D}}(t)\,\mathrm{d}t
+                          & =\frac{1}{T_{\mathrm{s}}}\frac{1}{2}\Delta i_{\mathrm{L,pp}}D_2T_{\mathrm{s}} \notag                                                                                                                                                                                                                                   \\*[3pt]
+                          &                                                                                      &                                                                                                                              & =\frac{1}{T_{\mathrm{s}}}\frac{1}{2}\frac{V_{\mathrm{in}}}{L}D_1T_{\mathrm{s}}D_2T_{\mathrm{s}},
+    \label{equ0441}                                                                                                                                                                                                                                                                                                                                \\*[3pt]
+    \Rightarrow           & \;                                                                                   & \frac{V_{\mathrm{out}}}{R}
+                          & =\frac{D_1D_2T_{\mathrm{s}}}{2L}V_{\mathrm{in}}.
+    \label{equ0442}
+  \end{alignat}
+}
+
+\DefineEquation{equ0443}{
+  \begin{equation}
+    \begin{cases}
+      V_{\mathrm{out}}=V_{\mathrm{in}}\dfrac{D_1+D_2}{D_2}, \\[11pt]
+      \dfrac{V_{\mathrm{out}}}{R}=\dfrac{D_1D_2T_{\mathrm{s}}}{2L}V_{\mathrm{in}},
+    \end{cases}
+    \label{equ0443}
+  \end{equation}
+}
+
+\DefineEquation{equ0444}{
+  \begin{alignat}{2}
+    \phantom{\Rightarrow} & \;                                                           & D_2
+                          & =D_1\frac{V_{\mathrm{in}}}{V_{\mathrm{out}}-V_{\mathrm{in}}}
+    \quad\Rightarrow\quad V_{\mathrm{out}}^2-V_{\mathrm{out}}V_{\mathrm{in}}-\frac{V_{\mathrm{in}}^2D_1^2}{K}=0,
+    \label{equ0444}                                                                                 \\*[3pt]
+    \Rightarrow           & \;                                                           & M(D_1,K)
+                          & =\frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}
+    =\frac{1+\sqrt{1+4D_1^2/K}}{2},\quad
+    K=\frac{2L}{RT_{\mathrm{s}}}<K_{\mathrm{crit}}.
+    \label{equ0445}
+  \end{alignat}
+}
+
+\DefineEquation{equ0446}{
+  \begin{equation}
+    M(D,K)=
+    \begin{cases}
+      \dfrac{1}{1-D},               & K\ge K_{\mathrm{crit}}, \\[8pt]
+      \dfrac{1+\sqrt{1+4D^2/K}}{2}, & K<K_{\mathrm{crit}}.
+    \end{cases}
+    \label{equ0446}
+  \end{equation}
+}
+
+\DefineEquation{equ0447}{
+  \begin{equation}
+    \Delta i_{\mathrm{L,pp}}
+    \approx\left.\frac{\mathrm{d}i_{\mathrm{L}}(t)}{\mathrm{d}t}\right|_{0\le t<D_1T_{\mathrm{s}}}D_1T_{\mathrm{s}}
+    \approx\frac{V_{\mathrm{in}}}{L}D_1T_{\mathrm{s}}.
+    \label{equ0447}
+  \end{equation}
+}
+
+\DefineEquation{equ0448}{
+  \begin{alignat}{2}
+    \phantom{\Rightarrow} & \;                                         & I_{\mathrm{L}}
+                          & =\frac{D_1+D_2}{2}\Delta i_{\mathrm{L,pp}}
+    =\frac{1-D_3}{2}\Delta i_{\mathrm{L,pp}}, \label{equ0448}                                     \\*[3pt]
+    \Rightarrow           & \;                                         & \Delta i_{\mathrm{L,pk}}
+                          & =\Delta i_{\mathrm{L,pp}}-I_{\mathrm{L}}
+    =\frac{1+D_3}{2}\Delta i_{\mathrm{L,pp}}>\frac{1}{2}\Delta i_{\mathrm{L,pp}}. \label{equ0449}
+  \end{alignat}
+}
+
+\DefineEquation{equ0450}{
+  \begin{equation}
+    i_{\mathrm{C}}(t)=i_{\mathrm{D}}(t)-\frac{v_{\mathrm{out}}(t)}{R}
+    \approx i_{\mathrm{D}}(t)-I_{\mathrm{D}}.
+    \label{equ0450}
+  \end{equation}
+}
+
+\DefineEquation{equ0451}{
+  \begin{equation}
+    t_2-t_1=\frac{i_{\mathrm{pk}}-I_{\mathrm{D}}}{i_{\mathrm{pk}}}D_2T_{\mathrm{s}}
+    =\left(1-\frac{D_2}{2}\right)D_2T_{\mathrm{s}}.
+    \label{equ0451}
+  \end{equation}
+}
+
+\DefineEquation{equ0452}{
+  \begin{align}
+    \Delta v_{\mathrm{out,pp}}
+     & =\frac{Q}{C}=\frac{1}{C}\int_{t_1}^{t_2}i_{\mathrm{C}}(t)\,\mathrm{d}t \notag \\*[3pt]
+     & \approx\frac{t_2-t_1}{2C}(i_{\mathrm{pk}}-I_{\mathrm{D}})
+    =\frac{(2-D_2)^2 I_{\mathrm{D}}T_{\mathrm{s}}}{4C}
+    =\frac{(2-D_2)^2 V_{\mathrm{out}}T_{\mathrm{s}}}{4RC}.
+    \label{equ0452}
+  \end{align}
+}
+
+\DefineEquation{equ0453}{
+  \begin{equation}
+    M(D,K)\approx\frac{1}{2}+\frac{D}{\sqrt K}.
+    \label{equ0453}
+  \end{equation}
+}
